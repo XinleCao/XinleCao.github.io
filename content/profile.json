@@ -7,7 +7,7 @@
   "role": "Researcher & joint postdoctoral researcher",
   "research_tagline": "Data security & privacy-preserving systems",
   "description": "Xinle Cao researches encrypted databases, oblivious data structures, and privacy-preserving query processing.",
-  "updated": "November 2026",
+  "updated": "December 2026",
   "bio": [
     "I am a researcher at Ant Group and a joint postdoctoral researcher with Zhejiang University. My research focuses on secure data management, particularly encrypted databases, oblivious data structures, and privacy-preserving query processing.",
     "I received my Ph.D. in Cyberspace Security from Zhejiang University in 2025, advised by Jian Liu, and my B.Sc. in Information and Computing Science from Zhejiang University in 2020. I am also interested in data security and privacy for emerging AI applications."
@@ -86,6 +86,20 @@
     }
   ],
   "preprints": [
+    {
+      "id": "ndope", "year": "2026", "venue": "IACR ePrint", "note": "2026/3305",
+      "title": "A Note on the Security of Non-Deterministic Order-Preserving Encryption",
+      "authors": ["Xinle Cao", "Weiqi Feng", "Jian Liu"],
+      "equal": [], "corresponding": ["Xinle Cao"],
+      "links": [{"label": "Preprint", "url": "https://eprint.iacr.org/2026/3305"}]
+    },
+    {
+      "id": "sylva", "year": "2026", "venue": "IACR ePrint", "note": "2026/3272",
+      "title": "Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs",
+      "authors": ["Jingwen Shi", "Jiayang Chen", "Jiahao Huang", "Xinle Cao", "Hui Li", "Jinfei Liu", "Jian Liu"],
+      "equal": ["Jingwen Shi", "Jiayang Chen"], "corresponding": ["Xinle Cao", "Hui Li"],
+      "links": [{"label": "Preprint", "url": "https://eprint.iacr.org/2026/3272"}]
+    },
     {
       "id": "tieredomap", "year": "2026", "venue": "IACR ePrint", "note": "2026/823",
       "title": "TieredOMap: Skewness-Aware Oblivious Map",

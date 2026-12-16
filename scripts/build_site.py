@@ -103,8 +103,11 @@ def render(data):
     preprints = ''
     if data.get('preprints'):
         entries = '\n'.join(publication(p, data['name']) for p in data['preprints'])
+        marks = [m for ok, m in ((any(p['equal'] for p in data['preprints']), '* Equal contribution'),
+                                 (any(p['corresponding'] for p in data['preprints']), '† Corresponding author')) if ok]
+        legend = f"<p>{' · '.join(marks)}</p>" if marks else ''
         preprints = f'''<section class="section" id="preprints" aria-labelledby="preprints-title">
-      <div class="section-heading"><h2 id="preprints-title">Preprints</h2><p>† Corresponding author</p></div>
+      <div class="section-heading"><h2 id="preprints-title">Preprints</h2>{legend}</div>
       <ol class="publications">{entries}</ol>
     </section>'''
     experience = '\n'.join(f'<article class="experience-item"><time>{escape(e["period"])}</time><h3>{escape(e["institution"])}</h3><p>{advisor_text(e["detail"], data["advisor"])}</p></article>' for e in data['experience'])
