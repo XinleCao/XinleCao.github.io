@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -31,6 +32,20 @@ class SiteTests(unittest.TestCase):
 
     def test_generated_page_is_current(self):
         self.assertEqual((ROOT / 'site/index.html').read_text(), self.html)
+
+    def test_paper_illustrations(self):
+        papers = self.data['publications'] + self.data['preprints']
+        drawings = set()
+        for paper in papers:
+            with self.subTest(paper=paper['id']):
+                entry = builder.publication(paper, self.data['name'])
+                figures = re.findall(r'<svg .*?</svg>', entry, flags=re.S)
+                self.assertEqual(len(figures), 1)
+                svg = ET.fromstring(figures[0])
+                self.assertEqual(svg.get('viewBox'), '0 0 240 144')
+                self.assertEqual(svg.get('aria-hidden'), 'true')
+                self.assertNotIn(figures[0], drawings)
+                drawings.add(figures[0])
 
     def test_all_selected_work_is_server_rendered(self):
         self.assertEqual(len(self.data['publications']), 8)

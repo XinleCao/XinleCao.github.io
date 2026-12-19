@@ -4,13 +4,13 @@
   "email": "xinle@zju.edu.cn",
   "advisor": {"label": "Jian Liu", "url": "https://jianliu.phd/"},
   "affiliation": "Ant Group · Zhejiang University",
-  "role": "Researcher & joint postdoctoral researcher",
+  "role": "Researcher at Ant Group · Joint postdoctoral researcher at Zhejiang University",
   "research_tagline": "Data security & privacy-preserving systems",
   "description": "Xinle Cao researches encrypted databases, oblivious data structures, and privacy-preserving query processing.",
   "updated": "December 2026",
   "bio": [
-    "I am a researcher at Ant Group and a joint postdoctoral researcher with Zhejiang University. My research focuses on secure data management, particularly encrypted databases, oblivious data structures, and privacy-preserving query processing.",
-    "I received my Ph.D. in Cyberspace Security from Zhejiang University in 2025, advised by Jian Liu, and my B.Sc. in Information and Computing Science from Zhejiang University in 2020. I am also interested in data security and privacy for emerging AI applications."
+    "I study what access patterns reveal about encrypted data. I build oblivious data structures for database queries, graph processing, and private retrieval in AI systems.",
+    "I received my Ph.D. in Cyberspace Security from Zhejiang University in 2025, advised by Jian Liu."
   ],
   "links": [
     {"label": "Google Scholar", "url": "https://scholar.google.com/citations?user=2JKA6WAAAAAJ&hl=en"},

@@ -4,19 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Xinle Cao researches encrypted databases, oblivious data structures, and privacy-preserving query processing.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fcfbf7">
   <title>Xinle Cao | Data Security &amp; Privacy</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="553f7ed7-708c-45b0-8aff-ea6aa9646c4f" data-domains="xinlecao.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#about">Xinle Cao</a>
+      <a class="wordmark" href="#about" aria-label="Xinle Cao"><svg viewBox="0 0 80 46" width="69" height="40" fill="currentColor" aria-hidden="true">
+  <path d="M2 15C10 5 15 2 20 8C25 14 24 34 36 36C39 37 41 36 43 35C38 40 31 40 27 35C19 25 19 7 14 9C11 9 6 13 2 15Z"/>
+  <path d="M2 39C8 28 33 8 44 4C46 4 47 4 46 5C33 13 16 27 8 37C5 41 3 41 2 39Z"/>
+  <path d="M59 18C69 6 66 3 58 8C45 16 34 36 48 34C55 33 66 26 77 18C69 27 46 45 39 34C32 24 54 3 65 3C75 3 65 17 59 18Z"/>
+  <path d="M9 44Q30 38 62 38Q29 41 9 44Z"/>
+</svg></a>
       <nav aria-label="Main navigation">
         <a href="#about">About</a><a href="#publications">Publications</a>
+        <a href="#preprints">Preprints</a>
+        <a href="#news">Updates</a>
         <a href="#research">Research</a><a href="#experience">Experience</a>
         <a href="#service">Service</a>
       </nav>
@@ -25,94 +32,240 @@
   <main class="wrap" id="main">
     <section class="profile" id="about" aria-labelledby="profile-title">
       <div class="profile-text">
-        <p class="eyebrow">Data security &amp; privacy-preserving systems</p>
         <h1 id="profile-title">Xinle Cao<span class="name-zh" lang="zh-Hans">曹新乐</span></h1>
-        <p class="position">Researcher &amp; joint postdoctoral researcher</p>
-        <p class="affiliation">Ant Group · Zhejiang University</p>
+        <p class="position">Researcher at Ant Group<span> · </span><wbr>Joint postdoctoral researcher at Zhejiang University</p>
       </div>
-      <div class="profile-aside">
-        <img class="portrait" src="assets/portrait.png" width="190" height="190" alt="Xinle Cao’s original profile photograph" fetchpriority="high">
-        <div class="profile-links" role="group" aria-label="Academic links"><a class="email" href="mailto:xinle@zju.edu.cn">xinle@zju.edu.cn</a><a href="https://scholar.google.com/citations?user=2JKA6WAAAAAJ&amp;hl=en" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/XinleCao" rel="noopener noreferrer">GitHub</a><a href="https://dblp.org/pid/294/0551.html" rel="noopener noreferrer">DBLP</a></div>
-      </div>
-      <div class="profile-bio"><p class="bio">I am a researcher at Ant Group and a joint postdoctoral researcher with Zhejiang University. My research focuses on secure data management, particularly encrypted databases, oblivious data structures, and privacy-preserving query processing.</p>
-<p class="bio">I received my Ph.D. in Cyberspace Security from Zhejiang University in 2025, advised by <a href="https://jianliu.phd/" rel="noopener noreferrer">Jian Liu</a>, and my B.Sc. in Information and Computing Science from Zhejiang University in 2020. I am also interested in data security and privacy for emerging AI applications.</p></div>
+      <img class="portrait" src="assets/portrait.png" width="190" height="190" alt="Xinle Cao" fetchpriority="high">
+      <div class="profile-bio"><p class="bio">I study what access patterns reveal about encrypted data. I build oblivious data structures for database queries, graph processing, and private retrieval in AI systems.</p>
+<p class="bio">I received my Ph.D. in Cyberspace Security from Zhejiang University in 2025, advised by <a href="https://jianliu.phd/" rel="noopener noreferrer">Jian Liu</a>.</p></div>
+      <div class="profile-links" role="group" aria-label="Academic links"><a class="email" href="mailto:xinle@zju.edu.cn"><svg width="17" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="16" height="12" rx="2"/><path d="m2 2 7 6 7-6"/></svg>xinle@zju.edu.cn</a><a href="https://scholar.google.com/citations?user=2JKA6WAAAAAJ&amp;hl=en" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/XinleCao" rel="noopener noreferrer">GitHub</a><a href="https://dblp.org/pid/294/0551.html" rel="noopener noreferrer">DBLP</a></div>
     </section>
-    <section class="news" aria-labelledby="news-title">
+    <section class="news" id="news" aria-labelledby="news-title">
       <h2 id="news-title">Recent updates</h2>
-      <div class="news-row"><time>Oct 2026</time><p>Our paper Scope was accepted as a short paper at IEEE Big Data 2026.</p></div>
+      <div class="news-list"><div class="news-row"><time>Oct 2026</time><p>Our paper Scope was accepted as a short paper at IEEE Big Data 2026.</p></div>
 <div class="news-row"><time>Sep 2026</time><p>Our work on certified adversarial detection was accepted to NDSS 2027.</p></div>
-<div class="news-row"><time>Sep 2026</time><p>Selected for the 2026 CCF Doctoral Dissertation Incentive Program (Database Technical Committee recommendation).</p></div>
+<div class="news-row"><time>Sep 2026</time><p>Selected for the 2026 CCF Doctoral Dissertation Incentive Program (Database Technical Committee recommendation).</p></div></div>
     </section>
     <section class="section" id="publications" aria-labelledby="publications-title">
       <div class="section-heading"><h2 id="publications-title">Selected publications</h2><p>* Equal contribution · † Corresponding author</p></div>
-      <ol class="publications"><li class="publication" id="pub-ndss2027">
-      <p class="venue">NDSS<span class="pub-year">2027</span><span class="pub-note">Accepted</span></p>
-      <div><h3 class="pub-title"><a href="https://arxiv.org/abs/2610.15359">Adversarial Detection for Pre-trained Classifiers via Lipschitz-Margin Analysis with Certification</a></h3>
-      <p class="authors">Rui Zhang, <strong>Xinle Cao</strong>, Huazhen Yu, Jian Liu, Youwen Zhu</p>
-      <div class="pub-links" aria-label="Resources for Adversarial Detection for Pre-trained Classifiers via Lipschitz-Margin Analysis with Certification"><a href="https://arxiv.org/abs/2610.15359" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div></div>
-    </li>
-<li class="publication" id="pub-grove">
-      <p class="venue">VLDB<span class="pub-year">2026</span><span class="pub-note">PVLDB 19(8)</span></p>
-      <div><h3 class="pub-title"><a href="https://doi.org/10.14778/3811243.3811255">Enabling Index-free Adjacency in Oblivious Graph Processing with Delayed Duplications</a></h3>
+      <ol class="publications"><li class="publication" id="pub-grove" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M9 88C24 55 46 34 78 22S109 21 120 57Q117 87 99 104T40 111Q19 106 9 88Z"/>
+        <path class="wash" d="M149 25Q201 27 224 83T189 129Q169 130 139 92Q123 74 149 25Z"/><path class="edge" d="M15 83 Q22 65 39 38"/><path class="edge" d="M15 83 Q35 89 51 99"/><path class="edge" d="M15 83 Q45 78 79 69"/><path class="edge" d="M39 38 Q50 63 51 99"/><path class="edge" d="M39 38 Q60 52 79 69"/><path class="edge" d="M39 38 Q61 31 89 18"/><path class="edge" d="M51 99 Q69 80 79 69"/><path class="edge" d="M51 99 Q81 108 111 118"/><path class="edge" d="M79 69 Q80 47 89 18"/><path class="edge" d="M79 69 Q98 90 111 118"/><path class="edge" d="M79 69 Q102 61 128 52"/><path class="edge" d="M89 18 Q103 40 128 52"/><path class="edge" d="M111 118 Q142 100 170 87"/><path class="edge" d="M128 52 Q139 42 155 28"/><path class="edge" d="M128 52 Q154 64 170 87"/><path class="edge" d="M155 28 Q163 56 170 87"/><path class="edge" d="M155 28 Q179 46 210 59"/><path class="edge" d="M170 87 Q181 102 184 125"/><path class="edge" d="M170 87 Q190 73 210 59"/><path class="edge" d="M170 87 Q194 98 226 102"/><path class="edge" d="M184 125 Q208 110 226 102"/><path class="edge" d="M210 59 Q217 81 226 102"/><path class="echo" d="M14 85Q47 70 79 70L89 19M38 36L51 101Q85 111 111 120M154 26L169 88L210 60M127 54Q149 66 172 87"/>
+        <path class="route" d="M39 38Q55 59 79 69Q104 64 128 52L155 28"/>
+        <path class="dotted" d="M79 69Q108 104 133 85L170 87M133 85L111 118M133 85L128 52"/>
+        <path class="annotation" d="M82 55C97 31 126 28 135 72M130 68L135 73L138 66"/><ellipse class="blank" cx="15" cy="83" rx="4.1" ry="4.449999999999999"/><ellipse class="ink" cx="39" cy="38" rx="4.6" ry="4.949999999999999"/><ellipse class="blank" cx="51" cy="99" rx="4.1" ry="4.449999999999999"/><ellipse class="copper" cx="79" cy="69" rx="7" ry="7.35"/><ellipse class="blank" cx="89" cy="18" rx="4.1" ry="4.449999999999999"/><ellipse class="blank" cx="111" cy="118" rx="4.6" ry="4.949999999999999"/><ellipse class="ink" cx="128" cy="52" rx="4.1" ry="4.449999999999999"/><ellipse class="ink" cx="155" cy="28" rx="4.6" ry="4.949999999999999"/><ellipse class="blank" cx="170" cy="87" rx="4.1" ry="4.449999999999999"/><ellipse class="blank" cx="184" cy="125" rx="4.6" ry="4.949999999999999"/><ellipse class="blank" cx="210" cy="59" rx="4.1" ry="4.449999999999999"/><ellipse class="blank" cx="226" cy="102" rx="4.6" ry="4.949999999999999"/><ellipse class="copper" cx="133" cy="85" rx="7" ry="7.35"/><path class="echo" d="M71 69C69 59 87 57 88 68S70 82 71 69M125 86C124 75 139 73 141 84S125 97 125 86"/>
+        <text x="63" y="59">v</text><text x="143" y="79">v′</text></svg><p class="venue">VLDB <span class="pub-year">2026</span><span class="pub-note">PVLDB 19(8)</span></p>
+      <h3 class="pub-title"><a href="https://doi.org/10.14778/3811243.3811255">Enabling Index-free Adjacency in Oblivious Graph Processing with Delayed Duplications</a></h3>
       <p class="authors">Weiqi Feng, <strong>Xinle Cao</strong><sup aria-label="corresponding author">†</sup>, Adam O&#x27;Neill, Chuanhui Yang</p>
-      <div class="pub-links" aria-label="Resources for Enabling Index-free Adjacency in Oblivious Graph Processing with Delayed Duplications"><a href="https://doi.org/10.14778/3811243.3811255" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/WeiqiNs/DAORAM" rel="noopener noreferrer">Code<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for Enabling Index-free Adjacency in Oblivious Graph Processing with Delayed Duplications"><a href="https://doi.org/10.14778/3811243.3811255" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/WeiqiNs/DAORAM" rel="noopener noreferrer">Code<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-omap">
-      <p class="venue">VLDB<span class="pub-year">2025</span><span class="pub-note">PVLDB 18(3)</span></p>
-      <div><h3 class="pub-title"><a href="https://www.vldb.org/pvldb/vol18/p688-liu.pdf">Towards Practical Oblivious Map</a></h3>
+<li class="publication" id="pub-omap" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M112 8Q140 18 185 43L159 84L177 127L155 131L137 83L166 46L109 23Z"/>
+        <path class="echo" d="M12 132Q65 134 112 131M142 134L233 131M151 137L171 135"/><path class="edge" d="M118 18 Q90 31 60 44"/><path class="route" d="M118 18 Q147 31 177 44"/><path class="edge" d="M60 52 Q44 66 31 80"/><path class="edge" d="M60 52 Q72 65 89 79"/><path class="route" d="M177 52 Q165 66 149 80"/><path class="edge" d="M177 52 Q193 65 207 79"/><path class="edge" d="M31 88 Q23 102 16 117"/><path class="edge" d="M31 88 Q37 102 46 116"/><path class="edge" d="M89 87 Q80 102 75 117"/><path class="edge" d="M89 87 Q98 101 104 116"/><path class="route" d="M149 88 Q142 102 133 116"/><path class="edge" d="M149 88 Q156 102 163 117"/><path class="edge" d="M207 87 Q199 101 193 115"/><path class="edge" d="M207 87 Q213 101 223 116"/><g transform="translate(118 14) rotate(-2) scale(1.18)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blue" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(60 48) rotate(1) scale(1.02)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(177 48) rotate(-1) scale(1.02)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blue" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(31 84) rotate(2) scale(0.89)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(89 83) rotate(0) scale(0.89)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(149 84) rotate(-2) scale(0.89)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blue" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(207 83) rotate(1) scale(0.89)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(16 121) rotate(-1) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(46 120) rotate(2) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(75 121) rotate(0) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(104 120) rotate(-2) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(133 120) rotate(1) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="copper" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(163 121) rotate(-1) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(193 119) rotate(2) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><g transform="translate(223 120) rotate(0) scale(0.7)">
+          <path class="echo" d="M-15 6L-12 9L17 8L17 -4L14 -6M-11 9L-8 6M-6 9L-3 6M0 9L3 6M6 9L9 6M11 9L14 6"/>
+          <path class="blank" d="M-15 -6Q-4 -7 15 -6L14.5 6Q2 7 -14.5 6Z"/>
+          <path class="edge" d="M-5 -6L-5.4 6M5 -6L5.6 6"/></g><path class="annotation" d="M137 9Q178 8 189 33M183 30L189 34L190 27"/>
+        <text x="193" y="28">k</text></svg><p class="venue">VLDB <span class="pub-year">2025</span><span class="pub-note">PVLDB 18(3)</span></p>
+      <h3 class="pub-title"><a href="https://www.vldb.org/pvldb/vol18/p688-liu.pdf">Towards Practical Oblivious Map</a></h3>
       <p class="authors"><strong>Xinle Cao</strong><sup aria-label="equal contribution">*</sup>, Weiqi Feng<sup aria-label="equal contribution">*</sup>, Jian Liu, Jinjin Zhou, Wenjing Fang, Lei Wang, Quanqing Xu, Chuanhui Yang, Kui Ren</p>
-      <div class="pub-links" aria-label="Resources for Towards Practical Oblivious Map"><a href="https://www.vldb.org/pvldb/vol18/p688-liu.pdf" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/WeiqiNs/DAORAM" rel="noopener noreferrer">Code<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for Towards Practical Oblivious Map"><a href="https://www.vldb.org/pvldb/vol18/p688-liu.pdf" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/WeiqiNs/DAORAM" rel="noopener noreferrer">Code<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-interoperability">
-      <p class="venue">IEEE TDSC<span class="pub-year">2024</span><span class="pub-note">Early access</span></p>
-      <div><h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/10588984">On the Interoperability of Encrypted Databases</a></h3>
+<li class="publication" id="pub-ndss2027" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M18 79Q21 19 83 19Q116 15 151 35C105 49 138 103 70 116Q16 114 18 79Z"/>
+      <path class="edge" d="M46 129C168 111 65 29 193 12"/>
+      <path class="echo" d="M49 131C166 115 68 30 191 11"/>
+      <path class="dotted" d="M31 114C149 94 45 24 152 8M87 135C192 107 90 44 210 26"/>
+      <path class="echo" d="M116 121l-3 -11m13 4l-5 -11m14 2l-7 -10m14 0l-9 -9m13 0l-10 -7m14 -3l-10 -6"/>
+      <circle class="blank" cx="78" cy="65" r="27"/>
+      <path class="annotation" d="M78 65L104 72L98 67M104 72L97 74"/>
+      <text x="87" y="62">ε</text><circle class="ink" cx="32" cy="48" r="4"/><circle class="ink" cx="48" cy="25" r="4"/><circle class="ink" cx="24" cy="80" r="4"/><circle class="ink" cx="79" cy="23" r="4"/><circle class="ink" cx="102" cy="31" r="4"/><circle class="ink" cx="44" cy="94" r="4"/><circle class="ink" cx="73" cy="103" r="4"/><circle class="ink" cx="39" cy="67" r="4"/><circle class="ink" cx="78" cy="65" r="5.2"/><path class="copper" d="M149 99l5 9h-10Z"/><path class="copper" d="M164 74l5 9h-10Z"/><path class="copper" d="M176 115l5 9h-10Z"/><path class="copper" d="M200 87l5 9h-10Z"/><path class="copper" d="M185 62l5 9h-10Z"/><path class="copper" d="M211 47l5 9h-10Z"/><path class="copper" d="M161 46l5 9h-10Z"/><path class="copper" d="M214 107l5 9h-10Z"/></svg><p class="venue">NDSS <span class="pub-year">2027</span><span class="pub-note">Accepted</span></p>
+      <h3 class="pub-title"><a href="https://arxiv.org/abs/2610.15359">Adversarial Detection for Pre-trained Classifiers via Lipschitz-Margin Analysis with Certification</a></h3>
+      <p class="authors">Rui Zhang, <strong>Xinle Cao</strong>, Huazhen Yu, Jian Liu, Youwen Zhu</p>
+      <div class="pub-links" aria-label="Resources for Adversarial Detection for Pre-trained Classifiers via Lipschitz-Margin Analysis with Certification"><a href="https://arxiv.org/abs/2610.15359" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div>
+    </li>
+<li class="publication" id="pub-interoperability" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M7 113Q56 99 88 112Q80 123 24 121ZM146 113Q187 105 231 112Q217 124 161 121Z"/>
+        <path class="edge" d="M74 27Q114 -8 167 27L157 26M167 27L162 18"/>
+        <path class="annotation" d="M164 110Q117 149 74 109L84 112M74 109L77 119"/><g transform="translate(45 70) rotate(-2)">
+          <path class="blank" d="M-34 -32V32C-34 49 34 49 34 32V-32"/>
+          <path class="blue" d="M-34 -10C-34 7 34 7 34 -10V11C34 28 -34 28 -34 11Z"/>
+          <ellipse class="blue" cy="-32" rx="34" ry="12"/>
+          <path class="echo" d="M-31 -31C-26 -42 18 -45 29 -34M31 -29Q30 6 32 31M-30 -21V33
+             M-31 -4l7 7m-7 -2l9 10m-9 -4l8 9m-8 -3l5 5m-5 4l8 9m-7 -2l7 8"/>
+        </g><g transform="translate(195 70) rotate(2)">
+          <path class="blank" d="M-34 -32V32C-34 49 34 49 34 32V-32"/>
+          <path class="copper" d="M-34 -10C-34 7 34 7 34 -10V11C34 28 -34 28 -34 11Z"/>
+          <ellipse class="blue" cy="-32" rx="34" ry="12"/>
+          <path class="echo" d="M-31 -31C-26 -42 18 -45 29 -34M31 -29Q30 6 32 31M-30 -21V33
+             M-31 -4l7 7m-7 -2l9 10m-9 -4l8 9m-8 -3l5 5m-5 4l8 9m-7 -2l7 8"/>
+        </g>
+        <g transform="rotate(-30 120 69)" stroke-width="2.6">
+          <rect x="91" y="60" width="34" height="18" rx="9"/>
+          <rect x="115" y="60" width="34" height="18" rx="9" stroke="#98603a"/>
+          <path d="M123 64q5 7 -3 12" stroke="var(--paper)" stroke-width="6"/>
+          <path d="M123 64q5 7 -3 12"/>
+        </g></svg><p class="venue">IEEE TDSC <span class="pub-year">2024</span><span class="pub-note">Early access</span></p>
+      <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/10588984">On the Interoperability of Encrypted Databases</a></h3>
       <p class="authors"><strong>Xinle Cao</strong>, Jian Liu, Hao Lu, Yan Liu, Weixin Liu, Tao Wei, Kui Ren</p>
-      <div class="pub-links" aria-label="Resources for On the Interoperability of Encrypted Databases"><a href="https://ieeexplore.ieee.org/document/10588984" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for On the Interoperability of Encrypted Databases"><a href="https://ieeexplore.ieee.org/document/10588984" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-fd">
-      <p class="venue">ICDE<span class="pub-year">2024</span></p>
-      <div><h3 class="pub-title"><a href="https://doi.org/10.1109/ICDE60146.2024.00134">Secure and Practical Functional Dependency Discovery in Outsourced Databases</a></h3>
+<li class="publication" id="pub-fd" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M21 22L97 19L99 131L19 128ZM159 29L215 31L219 119L161 120Z"/>
+      <text x="50" y="19">X</text><text x="182" y="19">Y</text>
+      <path class="edge" d="M23 25L92 24L93 126L22 127ZM163 31L214 33L215 116L162 117Z"/>
+      <path class="echo" d="M24 45L92 46M23 65L93 64M23 87L92 86M23 106L93 107M163 60L214 61M162 88L214 89M26 26L24 125M211 34L212 113"/>
+      <path class="edge" d="M94 35Q124 34 148 46M94 77C116 77 121 47 148 46L142 41M148 46L142 51
+        M94 98Q121 96 148 103L141 97M148 103L141 107"/>
+      <path class="annotation" d="M94 55C113 55 123 74 149 74M94 116C116 114 123 78 149 74L142 70M149 74L144 80"/><circle class="ink" cx="37" cy="35" r="4.6"/><path class="edge" d="M51 35l18 -.4"/><circle class="copper" cx="37" cy="55" r="4.6"/><path class="edge" d="M51 55l29 -.4"/><circle class="ink" cx="37" cy="76" r="4.6"/><path class="edge" d="M51 76l18 -.4"/><circle class="blank" cx="37" cy="97" r="4.6"/><path class="edge" d="M51 97l29 -.4"/><circle class="copper" cx="37" cy="116" r="4.6"/><path class="edge" d="M51 116l29 -.4"/><circle class="ink" cx="188" cy="46" r="6"/><circle class="copper" cx="188" cy="74" r="6"/><circle class="blank" cx="188" cy="103" r="6"/></svg><p class="venue">ICDE <span class="pub-year">2024</span></p>
+      <h3 class="pub-title"><a href="https://doi.org/10.1109/ICDE60146.2024.00134">Secure and Practical Functional Dependency Discovery in Outsourced Databases</a></h3>
       <p class="authors"><strong>Xinle Cao</strong>, Yuhan Li, Dmytro Bogatov, Jian Liu, Kui Ren</p>
-      <div class="pub-links" aria-label="Resources for Secure and Practical Functional Dependency Discovery in Outsourced Databases"><a href="https://doi.org/10.1109/ICDE60146.2024.00134" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://eprint.iacr.org/2023/1969" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for Secure and Practical Functional Dependency Discovery in Outsourced Databases"><a href="https://doi.org/10.1109/ICDE60146.2024.00134" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://eprint.iacr.org/2023/1969" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-frequency">
-      <p class="venue">VLDB<span class="pub-year">2023</span><span class="pub-note">PVLDB 16(11)</span></p>
-      <div><h3 class="pub-title"><a href="https://eprint.iacr.org/2023/1122">Frequency-Revealing Attacks against Frequency-Hiding Order-Preserving Encryption</a></h3>
+<li class="publication" id="pub-frequency" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M14 122C41 99 55 13 80 11S108 91 138 71S164 2 225 122Z"/><path class="blue" d="M24 117l.6 -12l9 -.6L34 117Z"/><path class="blue" d="M38 117l.6 -23l9 -.6L48 117Z"/><path class="blue" d="M52 117l.6 -45l9 -.6L62 117Z"/><path class="echo" d="M53 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="blue" d="M66 117l.6 -73l9 -.6L76 117Z"/><path class="echo" d="M67 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="copper" d="M80 117l.6 -85l9 -.6L90 117Z"/><path class="echo" d="M81 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="blue" d="M94 117l.6 -65l9 -.6L104 117Z"/><path class="echo" d="M95 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="blue" d="M108 117l.6 -37l9 -.6L118 117Z"/><path class="echo" d="M109 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="blue" d="M122 117l.6 -23l9 -.6L132 117Z"/><path class="blue" d="M136 117l.6 -31l9 -.6L146 117Z"/><path class="blue" d="M150 117l.6 -47l9 -.6L160 117Z"/><path class="echo" d="M151 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="copper" d="M164 117l.6 -61l9 -.6L174 117Z"/><path class="echo" d="M165 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="blue" d="M178 117l.6 -43l9 -.6L188 117Z"/><path class="echo" d="M179 112l7 -8m-7 2l7 -8m-7 2l7 -8"/><path class="blue" d="M192 117l.6 -25l9 -.6L202 117Z"/><path class="blue" d="M206 117l.6 -14l9 -.6L216 117Z"/>
+       <path class="edge" d="M14 17L14 118L229 117M10 23L14 16L18 23M223 113L229 117L223 121"/>
+       <path class="echo" d="M14 119Q114 115 226 120M16 22L13 114"/>
+       <path class="annotation" d="M24 98C58 69 57 20 83 20C107 20 104 83 131 84S154 43 169 42Q183 37 216 91"/></svg><p class="venue">VLDB <span class="pub-year">2023</span><span class="pub-note">PVLDB 16(11)</span></p>
+      <h3 class="pub-title"><a href="https://eprint.iacr.org/2023/1122">Frequency-Revealing Attacks against Frequency-Hiding Order-Preserving Encryption</a></h3>
       <p class="authors"><strong>Xinle Cao</strong>, Jian Liu, Yongsheng Shen, Xiaohua Ye, Kui Ren</p>
-      <div class="pub-links" aria-label="Resources for Frequency-Revealing Attacks against Frequency-Hiding Order-Preserving Encryption"><a href="https://eprint.iacr.org/2023/1122" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/XinleCao/Frequency-revealing-Attack" rel="noopener noreferrer">Code<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for Frequency-Revealing Attacks against Frequency-Hiding Order-Preserving Encryption"><a href="https://eprint.iacr.org/2023/1122" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/XinleCao/Frequency-revealing-Attack" rel="noopener noreferrer">Code<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-cryptanalysis">
-      <p class="venue">VLDB<span class="pub-year">2021</span><span class="pub-note">PVLDB 14(10)</span></p>
-      <div><h3 class="pub-title"><a href="https://www.vldb.org/pvldb/vol14/p1743-liu.pdf">Cryptanalysis of An Encrypted Database in SIGMOD &#x27;14</a></h3>
+<li class="publication" id="pub-cryptanalysis" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M25 42L144 18L176 109L42 128ZM144 90L162 82L222 129L205 137Z"/>
+      <g transform="rotate(-6 90 72)">
+        <path class="blank" d="M24 29L153 28L154 117L23 116Z"/>
+        <path class="blue" d="M23 46L24 29L153 28L154 45Z"/>
+        <path class="edge" d="M24 64L153 63M23 81L148 82M23 98L154 99M64 29L63 116M108 29L109 115"/>
+        <path class="echo" d="M29 31L42 44M36 31L49 44M44 32L56 43M52 31L60 40M20 35L19 120L148 121"/>
+        <path class="edge" d="M33 54h18M32 72h20M33 89h18M32 106h21M73 54h18M74 72h14M74 89h21M74 106h19M117 107h27"/>
+      </g>
+      <g transform="translate(144 62) rotate(39)">
+        <path class="copper" d="M42 -5L94 -7Q103 0 95 7L42 5Z"/>
+        <path class="edge" d="M54 -5L54 5M58 -5L58 5M60 3L94 4"/>
+      </g>
+      <circle class="blue" cx="144" cy="62" r="45"/>
+      <circle class="blank" cx="144" cy="62" r="39"/>
+      <path class="echo" d="M107 57Q112 35 136 26M112 40L116 36M174 86L181 75M169 94L178 86"/>
+      <path class="edge" stroke-width="3" d="M132 57V49C132 32 156 32 156 49V57"/>
+      <path class="copper" d="M126 56L162 55L161 80Q144 82 126 80Z"/>
+      <path fill="currentColor" d="M143 69a4 4 0 1 1 3 0l1 6h-6Z"/></svg><p class="venue">VLDB <span class="pub-year">2021</span><span class="pub-note">PVLDB 14(10)</span></p>
+      <h3 class="pub-title"><a href="https://www.vldb.org/pvldb/vol14/p1743-liu.pdf">Cryptanalysis of An Encrypted Database in SIGMOD &#x27;14</a></h3>
       <p class="authors"><strong>Xinle Cao</strong>, Jian Liu, Hao Lu, Kui Ren</p>
-      <div class="pub-links" aria-label="Resources for Cryptanalysis of An Encrypted Database in SIGMOD &#x27;14"><a href="https://www.vldb.org/pvldb/vol14/p1743-liu.pdf" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for Cryptanalysis of An Encrypted Database in SIGMOD &#x27;14"><a href="https://www.vldb.org/pvldb/vol14/p1743-liu.pdf" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-zkcmp">
-      <p class="venue">ESORICS<span class="pub-year">2021</span></p>
-      <div><h3 class="pub-title"><a href="https://doi.org/10.1007/978-3-030-88428-4_31">Zero Knowledge Contingent Payments for Trained Neural Networks</a></h3>
+<li class="publication" id="pub-zkcmp" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M8 87Q17 31 65 10L122 47L123 93L72 134Q29 123 8 87Z"/><path class="edge" d="M19 40L67 19"/><path class="edge" d="M19 40L67 53"/><path class="edge" d="M19 40L67 91"/><path class="edge" d="M19 40L67 125"/><path class="edge" d="M19 73L67 19"/><path class="edge" d="M19 73L67 53"/><path class="edge" d="M19 73L67 91"/><path class="edge" d="M19 73L67 125"/><path class="edge" d="M19 106L67 19"/><path class="edge" d="M19 106L67 53"/><path class="edge" d="M19 106L67 91"/><path class="edge" d="M19 106L67 125"/><path class="edge" d="M67 19L112 54"/><path class="edge" d="M67 19L112 93"/><path class="edge" d="M67 53L112 54"/><path class="edge" d="M67 53L112 93"/><path class="edge" d="M67 91L112 54"/><path class="edge" d="M67 91L112 93"/><path class="edge" d="M67 125L112 54"/><path class="edge" d="M67 125L112 93"/><circle class="blank" cx="19" cy="40" r="5.6"/><circle class="blank" cx="19" cy="73" r="5.6"/><circle class="blank" cx="19" cy="106" r="5.6"/><circle class="blue" cx="67" cy="19" r="5.6"/><circle class="blue" cx="67" cy="53" r="5.6"/><circle class="blue" cx="67" cy="91" r="5.6"/><circle class="blue" cx="67" cy="125" r="5.6"/><circle class="ink" cx="112" cy="54" r="5.6"/><circle class="ink" cx="112" cy="93" r="5.6"/>
+      <path class="annotation" d="M117 36Q151 4 186 24L177 25M186 24L182 16"/>
+      <path class="edge" d="M181 122Q145 135 117 108L120 117M117 108L126 110"/>
+      <ellipse class="copper" cx="186" cy="73" rx="38" ry="36"/>
+      <circle class="blank" cx="181" cy="72" r="36"/>
+      <circle class="copper" cx="181" cy="72" r="30"/>
+      <path class="echo" d="M158 68Q160 52 178 48M191 95Q201 91 205 78M218 65l5 5m-5 1l5 5m-6 1l5 5m-6 1l4 5m-7 0l4 5m-8 1l3 4"/>
+      <path d="M166 71L178 83L197 60" stroke-width="3.5"/></svg><p class="venue">ESORICS <span class="pub-year">2021</span></p>
+      <h3 class="pub-title"><a href="https://doi.org/10.1007/978-3-030-88428-4_31">Zero Knowledge Contingent Payments for Trained Neural Networks</a></h3>
       <p class="authors">Zhelei Zhou<sup aria-label="equal contribution">*</sup>, <strong>Xinle Cao</strong><sup aria-label="equal contribution">*</sup>, Jian Liu, Bingsheng Zhang, Kui Ren</p>
-      <div class="pub-links" aria-label="Resources for Zero Knowledge Contingent Payments for Trained Neural Networks"><a href="https://doi.org/10.1007/978-3-030-88428-4_31" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://eprint.iacr.org/2021/594" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for Zero Knowledge Contingent Payments for Trained Neural Networks"><a href="https://doi.org/10.1007/978-3-030-88428-4_31" rel="noopener noreferrer">Paper<span class="arrow" aria-hidden="true">↗</span></a><a href="https://eprint.iacr.org/2021/594" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li></ol>
     </section>
     <section class="section" id="preprints" aria-labelledby="preprints-title">
       <div class="section-heading"><h2 id="preprints-title">Preprints</h2><p>* Equal contribution · † Corresponding author</p></div>
-      <ol class="publications"><li class="publication" id="pub-ndope">
-      <p class="venue">IACR ePrint<span class="pub-year">2026</span><span class="pub-note">2026/3305</span></p>
-      <div><h3 class="pub-title"><a href="https://eprint.iacr.org/2026/3305">A Note on the Security of Non-Deterministic Order-Preserving Encryption</a></h3>
+      <ol class="publications"><li class="publication" id="pub-ndope" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M115 32L85 106L158 107Z"/>
+        <path class="edge" d="M15 32Q105 31 225 32L218 27M225 32L218 36M14 106Q130 104 226 106L219 100M226 106L219 110"/>
+        <path class="echo" d="M17 34Q54 33 102 34M126 107L222 108"/>
+        <path class="annotation" d="M84 115L85 121L156 120L157 115"/>
+        <text x="109" y="22">x</text><path class="blue" d="M20 99L66 100V111L20 112Z"/><path class="edge"
+              d="M43 33Q39 63 25 94l-4 -6M25 94l3 -7"/><path class="edge"
+              d="M43 33Q39 63 43 94l-4 -6M43 94l3 -7"/><path class="edge"
+              d="M43 33Q39 63 61 94l-4 -6M61 94l3 -7"/><circle class="blue" cx="43" cy="32" r="5"/><path class="copper" d="M85 99L156 100V111L85 112Z"/><path class="annotation"
+              d="M115 33Q111 63 90 94l-4 -6M90 94l3 -7"/><path class="annotation"
+              d="M115 33Q111 63 120 94l-4 -6M120 94l3 -7"/><path class="annotation"
+              d="M115 33Q111 63 151 94l-4 -6M151 94l3 -7"/><circle class="copper" cx="115" cy="32" r="5"/><path class="blue" d="M173 99L210 100V111L173 112Z"/><path class="edge"
+              d="M189 33Q185 63 178 94l-4 -6M178 94l3 -7"/><path class="edge"
+              d="M189 33Q185 63 191 94l-4 -6M191 94l3 -7"/><path class="edge"
+              d="M189 33Q185 63 205 94l-4 -6M205 94l3 -7"/><circle class="blue" cx="189" cy="32" r="5"/></svg><p class="venue">IACR ePrint <span class="pub-year">2026</span><span class="pub-note">2026/3305</span></p>
+      <h3 class="pub-title"><a href="https://eprint.iacr.org/2026/3305">A Note on the Security of Non-Deterministic Order-Preserving Encryption</a></h3>
       <p class="authors"><strong>Xinle Cao</strong><sup aria-label="corresponding author">†</sup>, Weiqi Feng, Jian Liu</p>
-      <div class="pub-links" aria-label="Resources for A Note on the Security of Non-Deterministic Order-Preserving Encryption"><a href="https://eprint.iacr.org/2026/3305" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for A Note on the Security of Non-Deterministic Order-Preserving Encryption"><a href="https://eprint.iacr.org/2026/3305" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-sylva">
-      <p class="venue">IACR ePrint<span class="pub-year">2026</span><span class="pub-note">2026/3272</span></p>
-      <div><h3 class="pub-title"><a href="https://eprint.iacr.org/2026/3272">Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs</a></h3>
+<li class="publication" id="pub-sylva" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><ellipse class="wash" cx="173" cy="66" rx="48" ry="47"/>
+      <ellipse class="dotted" cx="173" cy="66" rx="43" ry="44"/><path class="echo" d="M12 49L32 82"/><path class="echo" d="M12 49L46 30"/><path class="echo" d="M32 82L58 116"/><path class="echo" d="M32 82L68 62"/><path class="echo" d="M46 30L68 62"/><path class="echo" d="M46 30L106 37"/><path class="echo" d="M58 116L85 94"/><path class="echo" d="M68 62L85 94"/><path class="echo" d="M68 62L106 37"/><path class="echo" d="M68 62L110 75"/><path class="echo" d="M85 94L110 75"/><path class="echo" d="M85 94L122 120"/><path class="echo" d="M106 37L110 75"/><path class="echo" d="M106 37L141 20"/><path class="echo" d="M106 37L146 60"/><path class="echo" d="M110 75L146 60"/><path class="echo" d="M110 75L153 98"/><path class="echo" d="M122 120L153 98"/><path class="echo" d="M122 120L190 118"/><path class="echo" d="M141 20L174 40"/><path class="echo" d="M141 20L146 60"/><path class="echo" d="M146 60L174 40"/><path class="echo" d="M146 60L176 80"/><path class="echo" d="M146 60L153 98"/><path class="echo" d="M153 98L176 80"/><path class="echo" d="M153 98L190 118"/><path class="echo" d="M174 40L176 80"/><path class="echo" d="M174 40L200 57"/><path class="echo" d="M174 40L223 35"/><path class="echo" d="M176 80L190 118"/><path class="echo" d="M176 80L200 57"/><path class="echo" d="M190 118L225 88"/><path class="echo" d="M200 57L223 35"/><path class="echo" d="M200 57L225 88"/><path class="route" d="M12 49Q19 66 32 82L68 62L110 75L146 60"/>
+      <path class="annotation" d="M149 60L169 64L176 80M171 63L174 40M171 63L201 57"/><circle class="ink" cx="12" cy="49" r="4"/><circle class="ink" cx="32" cy="82" r="4"/><circle class="blank" cx="46" cy="30" r="4"/><circle class="blank" cx="58" cy="116" r="4"/><circle class="ink" cx="68" cy="62" r="4"/><circle class="blank" cx="85" cy="94" r="4"/><circle class="blank" cx="106" cy="37" r="4"/><circle class="ink" cx="110" cy="75" r="4"/><circle class="blank" cx="122" cy="120" r="4"/><circle class="blank" cx="141" cy="20" r="4"/><circle class="ink" cx="146" cy="60" r="4"/><circle class="blank" cx="153" cy="98" r="4"/><circle class="ink" cx="174" cy="40" r="4"/><circle class="ink" cx="176" cy="80" r="4"/><circle class="blank" cx="190" cy="118" r="4"/><circle class="ink" cx="200" cy="57" r="4"/><circle class="blank" cx="223" cy="35" r="4"/><circle class="blank" cx="225" cy="88" r="4"/><path class="copper" d="M171 54L174 61L182 62L175 67L177 75L171 70L164 74L166 66L160 61L168 61Z"/>
+        <text x="188" y="81">q</text></svg><p class="venue">IACR ePrint <span class="pub-year">2026</span><span class="pub-note">2026/3272</span></p>
+      <h3 class="pub-title"><a href="https://eprint.iacr.org/2026/3272">Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs</a></h3>
       <p class="authors">Jingwen Shi<sup aria-label="equal contribution">*</sup>, Jiayang Chen<sup aria-label="equal contribution">*</sup>, Jiahao Huang, <strong>Xinle Cao</strong><sup aria-label="corresponding author">†</sup>, Hui Li<sup aria-label="corresponding author">†</sup>, Jinfei Liu, Jian Liu</p>
-      <div class="pub-links" aria-label="Resources for Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs"><a href="https://eprint.iacr.org/2026/3272" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs"><a href="https://eprint.iacr.org/2026/3272" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li>
-<li class="publication" id="pub-tieredomap">
-      <p class="venue">IACR ePrint<span class="pub-year">2026</span><span class="pub-note">2026/823</span></p>
-      <div><h3 class="pub-title"><a href="https://eprint.iacr.org/2026/823">TieredOMap: Skewness-Aware Oblivious Map</a></h3>
+<li class="publication" id="pub-tieredomap" data-illustrated>
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M14 103L71 73L231 96L168 134Z"/>
+      <path class="blank" d="M18 94L81 65L225 86L225 96L164 129L18 106Z"/>
+      <path class="blue" d="M18 94L81 64L225 86L164 119Z"/>
+      <path class="edge" d="M164 119V129M48 100L109 68M76 104L136 73M105 109L165 77M135 114L194 81M37 84L184 108M59 74L205 96"/>
+      <path class="echo" d="M22 98L28 104M29 99L35 106M36 100L42 108M43 101L49 109M51 102L57 110M58 103L64 111M101 112L110 119M109 113L118 120M119 114L127 121M129 116L137 123M140 118L148 125M149 120L156 126"/>
+      <path class="dotted" d="M67 55L67 91M150 63L150 100M184 48L184 82"/>
+      <path class="blank" d="M67 44L103 25L184 37V47L150 66L67 54Z"/>
+      <path class="copper" d="M67 44L103 25L184 37L150 56Z"/>
+      <path class="annotation" d="M96 48L130 29M122 52L157 33M84 35L166 47"/>
+      <path class="edge" d="M150 56V66M47 72C22 28 42 13 82 21L73 25M82 21L76 14"/>
+      <path class="echo" d="M42 67Q22 31 49 22M70 48L76 54M76 48L83 55M83 49L91 56"/>
+      <path class="annotation" d="M196 40Q222 45 208 70L206 62M208 70L216 66"/></svg><p class="venue">IACR ePrint <span class="pub-year">2026</span><span class="pub-note">2026/823</span></p>
+      <h3 class="pub-title"><a href="https://eprint.iacr.org/2026/823">TieredOMap: Skewness-Aware Oblivious Map</a></h3>
       <p class="authors">Juan Li, <strong>Xinle Cao</strong><sup aria-label="corresponding author">†</sup>, Huazhen Yu, Qianru Wang, Shuyuan Zheng, Jian Liu</p>
-      <div class="pub-links" aria-label="Resources for TieredOMap: Skewness-Aware Oblivious Map"><a href="https://eprint.iacr.org/2026/823" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="pub-links" aria-label="Resources for TieredOMap: Skewness-Aware Oblivious Map"><a href="https://eprint.iacr.org/2026/823" rel="noopener noreferrer">Preprint<span class="arrow" aria-hidden="true">↗</span></a></div>
     </li></ol>
     </section>
     <section class="section" id="research" aria-labelledby="research-title">
@@ -136,6 +289,6 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><p>Xinle Cao · 曹新乐</p><p>Last updated December 2026</p></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><p>Last updated December 2026</p><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
