@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Encrypted approximate nearest neighbor (ANN) search has recently become a promising direction in the systems community, with the rapid adoption of vector databases. In this setting, data owners outsource their private ve">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="citation_title" content="Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs">
+  <meta name="citation_author" content="Jingwen Shi">
+  <meta name="citation_author" content="Jiayang Chen">
+  <meta name="citation_author" content="Jiahao Huang">
+  <meta name="citation_author" content="Xinle Cao">
+  <meta name="citation_author" content="Hui Li">
+  <meta name="citation_author" content="Jinfei Liu">
+  <meta name="citation_author" content="Jian Liu">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_technical_report_institution" content="Cryptology ePrint Archive">
+  <meta name="citation_technical_report_number" content="2026/3272">
+  <meta name="citation_pdf_url" content="https://xinlecao.github.io/papers/sylva.pdf">
+  <link rel="canonical" href="https://xinlecao.github.io/papers/sylva.html">
+  <title>Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs | Xinle Cao</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="https://xinlecao.github.io/" aria-label="Xinle Cao"><svg viewBox="0 0 80 46" width="69" height="40" fill="currentColor" aria-hidden="true">
+  <path d="M2 15C10 5 15 2 20 8C25 14 24 34 36 36C39 37 41 36 43 35C38 40 31 40 27 35C19 25 19 7 14 9C11 9 6 13 2 15Z"/>
+  <path d="M2 39C8 28 33 8 44 4C46 4 47 4 46 5C33 13 16 27 8 37C5 41 3 41 2 39Z"/>
+  <path d="M59 18C69 6 66 3 58 8C45 16 34 36 48 34C55 33 66 26 77 18C69 27 46 45 39 34C32 24 54 3 65 3C75 3 65 17 59 18Z"/>
+  <path d="M9 44Q30 38 62 38Q29 41 9 44Z"/>
+</svg></a>
+      <nav aria-label="Paper navigation">
+        <a href="https://xinlecao.github.io/#preprints">← All publications</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap paper-main" id="main">
+    <article class="publication" data-illustrated style="padding-top:8px">
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><ellipse class="wash" cx="173" cy="66" rx="48" ry="47"/>
+      <ellipse class="dotted" cx="173" cy="66" rx="43" ry="44"/><path class="echo" d="M12 49L32 82"/><path class="echo" d="M12 49L46 30"/><path class="echo" d="M32 82L58 116"/><path class="echo" d="M32 82L68 62"/><path class="echo" d="M46 30L68 62"/><path class="echo" d="M46 30L106 37"/><path class="echo" d="M58 116L85 94"/><path class="echo" d="M68 62L85 94"/><path class="echo" d="M68 62L106 37"/><path class="echo" d="M68 62L110 75"/><path class="echo" d="M85 94L110 75"/><path class="echo" d="M85 94L122 120"/><path class="echo" d="M106 37L110 75"/><path class="echo" d="M106 37L141 20"/><path class="echo" d="M106 37L146 60"/><path class="echo" d="M110 75L146 60"/><path class="echo" d="M110 75L153 98"/><path class="echo" d="M122 120L153 98"/><path class="echo" d="M122 120L190 118"/><path class="echo" d="M141 20L174 40"/><path class="echo" d="M141 20L146 60"/><path class="echo" d="M146 60L174 40"/><path class="echo" d="M146 60L176 80"/><path class="echo" d="M146 60L153 98"/><path class="echo" d="M153 98L176 80"/><path class="echo" d="M153 98L190 118"/><path class="echo" d="M174 40L176 80"/><path class="echo" d="M174 40L200 57"/><path class="echo" d="M174 40L223 35"/><path class="echo" d="M176 80L190 118"/><path class="echo" d="M176 80L200 57"/><path class="echo" d="M190 118L225 88"/><path class="echo" d="M200 57L223 35"/><path class="echo" d="M200 57L225 88"/><path class="route" d="M12 49Q19 66 32 82L68 62L110 75L146 60"/>
+      <path class="annotation" d="M149 60L169 64L176 80M171 63L174 40M171 63L201 57"/><circle class="ink" cx="12" cy="49" r="4"/><circle class="ink" cx="32" cy="82" r="4"/><circle class="blank" cx="46" cy="30" r="4"/><circle class="blank" cx="58" cy="116" r="4"/><circle class="ink" cx="68" cy="62" r="4"/><circle class="blank" cx="85" cy="94" r="4"/><circle class="blank" cx="106" cy="37" r="4"/><circle class="ink" cx="110" cy="75" r="4"/><circle class="blank" cx="122" cy="120" r="4"/><circle class="blank" cx="141" cy="20" r="4"/><circle class="ink" cx="146" cy="60" r="4"/><circle class="blank" cx="153" cy="98" r="4"/><circle class="ink" cx="174" cy="40" r="4"/><circle class="ink" cx="176" cy="80" r="4"/><circle class="blank" cx="190" cy="118" r="4"/><circle class="ink" cx="200" cy="57" r="4"/><circle class="blank" cx="223" cy="35" r="4"/><circle class="blank" cx="225" cy="88" r="4"/><path class="copper" d="M171 54L174 61L182 62L175 67L177 75L171 70L164 74L166 66L160 61L168 61Z"/>
+        <text x="188" y="81">q</text></svg><p class="venue">IACR ePrint <span class="pub-year">2026</span><span class="pub-note">2026/3272</span></p>
+      <h1 class="pub-title">Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs</h1>
+      <p class="authors">Jingwen Shi<sup aria-label="equal contribution">*</sup>, Jiayang Chen<sup aria-label="equal contribution">*</sup>, Jiahao Huang, <strong>Xinle Cao</strong><sup aria-label="corresponding author">†</sup>, Hui Li<sup aria-label="corresponding author">†</sup>, Jinfei Liu, Jian Liu</p>
+      <div class="pub-links" aria-label="Resources for Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs"><a href="https://xinlecao.github.io/papers/sylva.pdf" rel="noopener noreferrer">PDF<span class="arrow" aria-hidden="true">↗</span></a><a href="https://eprint.iacr.org/2026/3272" rel="noopener noreferrer">ePrint<span class="arrow" aria-hidden="true">↗</span></a></div>
+    </article>
+    <p class="authors" style="margin-top:4px;font-size:12.5px">* Equal contribution · † Corresponding author</p>
+    <section class="paper-abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Encrypted approximate nearest neighbor (ANN) search has recently become a promising direction in the systems community, with the rapid adoption of vector databases. In this setting, data owners outsource their private vectors to an untrusted server for elastic cloud resources. They apply encryption and cryptographic primitives to prevent sensitive information leakage to the server. In particular, they seek to defend against access-pattern leakage via oblivious ANN search, which remains challenging to make practical. In this work, we propose a new oblivious vector database named SYLVA to address this problem. It integrates trusted hardware and adapts graph-based ANN search accordingly to minimize calls to expensive cryptographic primitives. Moreover, it extensively optimizes the underlying obliviousness engine for low-latency execution. Together, these designs achieve three key goals: (1) a stateless client that queries in a single round trip without storing heavy state, (2) strict security through double obliviousness that hides access patterns both outside and inside the trusted hardware, and (3) practical query processing with millisecond-scale latency at high accuracy. Our experiments on real-world benchmarks show that SYLVA consistently uses less memory than existing baselines and cuts query latency by up to an order of magnitude.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p><a href="https://xinlecao.github.io/">Xinle Cao</a></p><a href="https://xinlecao.github.io/papers/sylva.pdf">Download PDF ↗</a></div></footer>
+</body>
+</html>

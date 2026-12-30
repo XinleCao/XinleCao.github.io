@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="As an important technique for performing range queries in encrypted databases, order-preserving encryption (OPE) has been studied for over twenty years. However, its security is still unclear and controversial. Specifica">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="citation_title" content="A Note on the Security of Non-Deterministic Order-Preserving Encryption">
+  <meta name="citation_author" content="Xinle Cao">
+  <meta name="citation_author" content="Weiqi Feng">
+  <meta name="citation_author" content="Jian Liu">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_technical_report_institution" content="Cryptology ePrint Archive">
+  <meta name="citation_technical_report_number" content="2026/3305">
+  <meta name="citation_pdf_url" content="https://xinlecao.github.io/papers/ndope.pdf">
+  <link rel="canonical" href="https://xinlecao.github.io/papers/ndope.html">
+  <title>A Note on the Security of Non-Deterministic Order-Preserving Encryption | Xinle Cao</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="https://xinlecao.github.io/" aria-label="Xinle Cao"><svg viewBox="0 0 80 46" width="69" height="40" fill="currentColor" aria-hidden="true">
+  <path d="M2 15C10 5 15 2 20 8C25 14 24 34 36 36C39 37 41 36 43 35C38 40 31 40 27 35C19 25 19 7 14 9C11 9 6 13 2 15Z"/>
+  <path d="M2 39C8 28 33 8 44 4C46 4 47 4 46 5C33 13 16 27 8 37C5 41 3 41 2 39Z"/>
+  <path d="M59 18C69 6 66 3 58 8C45 16 34 36 48 34C55 33 66 26 77 18C69 27 46 45 39 34C32 24 54 3 65 3C75 3 65 17 59 18Z"/>
+  <path d="M9 44Q30 38 62 38Q29 41 9 44Z"/>
+</svg></a>
+      <nav aria-label="Paper navigation">
+        <a href="https://xinlecao.github.io/#preprints">← All publications</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap paper-main" id="main">
+    <article class="publication" data-illustrated style="padding-top:8px">
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M115 32L85 106L158 107Z"/>
+        <path class="edge" d="M15 32Q105 31 225 32L218 27M225 32L218 36M14 106Q130 104 226 106L219 100M226 106L219 110"/>
+        <path class="echo" d="M17 34Q54 33 102 34M126 107L222 108"/>
+        <path class="annotation" d="M84 115L85 121L156 120L157 115"/>
+        <text x="109" y="22">x</text><path class="blue" d="M20 99L66 100V111L20 112Z"/><path class="edge"
+              d="M43 33Q39 63 25 94l-4 -6M25 94l3 -7"/><path class="edge"
+              d="M43 33Q39 63 43 94l-4 -6M43 94l3 -7"/><path class="edge"
+              d="M43 33Q39 63 61 94l-4 -6M61 94l3 -7"/><circle class="blue" cx="43" cy="32" r="5"/><path class="copper" d="M85 99L156 100V111L85 112Z"/><path class="annotation"
+              d="M115 33Q111 63 90 94l-4 -6M90 94l3 -7"/><path class="annotation"
+              d="M115 33Q111 63 120 94l-4 -6M120 94l3 -7"/><path class="annotation"
+              d="M115 33Q111 63 151 94l-4 -6M151 94l3 -7"/><circle class="copper" cx="115" cy="32" r="5"/><path class="blue" d="M173 99L210 100V111L173 112Z"/><path class="edge"
+              d="M189 33Q185 63 178 94l-4 -6M178 94l3 -7"/><path class="edge"
+              d="M189 33Q185 63 191 94l-4 -6M191 94l3 -7"/><path class="edge"
+              d="M189 33Q185 63 205 94l-4 -6M205 94l3 -7"/><circle class="blue" cx="189" cy="32" r="5"/></svg><p class="venue">IACR ePrint <span class="pub-year">2026</span><span class="pub-note">2026/3305</span></p>
+      <h1 class="pub-title">A Note on the Security of Non-Deterministic Order-Preserving Encryption</h1>
+      <p class="authors"><strong>Xinle Cao</strong><sup aria-label="corresponding author">†</sup>, Weiqi Feng, Jian Liu</p>
+      <div class="pub-links" aria-label="Resources for A Note on the Security of Non-Deterministic Order-Preserving Encryption"><a href="https://xinlecao.github.io/papers/ndope.pdf" rel="noopener noreferrer">PDF<span class="arrow" aria-hidden="true">↗</span></a><a href="https://eprint.iacr.org/2026/3305" rel="noopener noreferrer">ePrint<span class="arrow" aria-hidden="true">↗</span></a></div>
+    </article>
+    <p class="authors" style="margin-top:4px;font-size:12.5px">† Corresponding author</p>
+    <section class="paper-abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>As an important technique for performing range queries in encrypted databases, order-preserving encryption (OPE) has been studied for over twenty years. However, its security is still unclear and controversial. Specifically, as deterministic OPE schemes (which directly leak plaintext frequency) have been extensively proven insecure and should not be deployed, a body of work in the last decade focuses on non-deterministic OPE to enhance the security and suggests it as a new promising direction. However, the security of non-deterministic OPE remains questionable to date. All existing non-deterministic OPE schemes actually follow a security notion named indistinguishability under frequency-analyzing ordered chosen-plaintext attack (IND-FAOCPA), which has been formally proven unachievable in its standard form. Moreover, these schemes were empirically broken in real-world datasets even under a very weak and practical threat model. These raise a crucial open problem: Can non-deterministic OPE provide meaningful security guarantees in practice? In this paper, we propose an achievable security notion for non-deterministic OPE named indistinguishability under chosen-distribution attack (IND-CDA) to define distribution-hiding OPE, which implies that an OPE scheme leaks nothing about the plaintext distribution when plaintexts are independently sampled from the same underlying distribution. To demonstrate that this notion is achievable, we provide formal security proofs for two methods to construct distribution-hiding OPE.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p><a href="https://xinlecao.github.io/">Xinle Cao</a></p><a href="https://xinlecao.github.io/papers/ndope.pdf">Download PDF ↗</a></div></footer>
+</body>
+</html>

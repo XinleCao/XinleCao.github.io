@@ -122,18 +122,54 @@ class SiteTests(unittest.TestCase):
 
     def test_public_file_allowlist(self):
         actual = {str(p.relative_to(ROOT / 'site')) for p in (ROOT / 'site').rglob('*') if p.is_file()}
-        self.assertEqual(actual, {'index.html', '.nojekyll', 'assets/style.css', 'assets/portrait.png', 'assets/favicon.svg'})
+        self.assertEqual(actual, {
+            'index.html', '.nojekyll',
+            'assets/style.css', 'assets/portrait.png', 'assets/favicon.svg',
+            'papers/path-oram-expansion.pdf', 'papers/path-oram-expansion.html',
+            'papers/ndope.pdf', 'papers/ndope.html',
+            'papers/sylva.pdf', 'papers/sylva.html',
+            'papers/tieredomap.pdf', 'papers/tieredomap.html',
+        })
 
     def test_public_repository_file_allowlist(self):
         if not (ROOT / '.git').exists():
             self.skipTest('Repository has not been initialized')
-        paths = subprocess.check_output(['git', '-C', str(ROOT), 'ls-files', '-z']).decode().split('\0')
+        paths = subprocess.check_output(['git', '-C', str(ROOT), 'ls-files', '--cached', '--others', '--exclude-standard', '-z']).decode().split('\0')
         self.assertEqual(set(filter(None, paths)), {
             '.gitignore', '.github/workflows/pages.yml', 'README.md',
             'content/profile.json', 'scripts/build_site.py', 'tests/test_site.py',
             'site/index.html', 'site/.nojekyll', 'site/assets/style.css',
             'site/assets/portrait.png', 'site/assets/favicon.svg',
+            'site/papers/path-oram-expansion.pdf', 'site/papers/path-oram-expansion.html',
+            'site/papers/ndope.pdf', 'site/papers/ndope.html',
+            'site/papers/sylva.pdf', 'site/papers/sylva.html',
+            'site/papers/tieredomap.pdf', 'site/papers/tieredomap.html',
         })
+
+    def test_scholar_citation_pages_and_local_pdfs(self):
+        hosted = [p for p in self.data.get('preprints', []) if p.get('pdf')]
+        self.assertEqual([p['id'] for p in hosted], ['path-oram-expansion', 'ndope', 'sylva', 'tieredomap'])
+        for p in hosted:
+            with self.subTest(paper=p['id']):
+                pdf_path = ROOT / 'site' / p['pdf']
+                page_path = ROOT / 'site' / p['page']
+                self.assertTrue(pdf_path.is_file())
+                self.assertTrue(page_path.is_file())
+                self.assertEqual(pdf_path.parent, page_path.parent)
+                self.assertLessEqual(pdf_path.stat().st_size, builder.MAX_SCHOLAR_PDF_BYTES)
+                self.assertTrue(pdf_path.read_bytes().startswith(b'%PDF-1.'))
+                page_html = page_path.read_text()
+                self.assertEqual(page_html, builder.render_paper_page(p, self.data))
+                parser = Elements()
+                parser.feed(page_html)
+                metas = [(a.get('name'), a.get('content')) for t, a in parser.elements if t == 'meta' and 'name' in a]
+                self.assertIn(('citation_title', p['title']), metas)
+                self.assertEqual([c for n, c in metas if n == 'citation_author'], p['authors'])
+                self.assertIn(('citation_publication_date', p['date']), metas)
+                self.assertIn(('citation_pdf_url', f"https://xinlecao.github.io/{p['pdf']}"), metas)
+                self.assertNotIn('<script', page_html)
+                self.assertNotIn('file://', page_html)
+                self.assertNotIn('http://', page_html)
 
     def test_public_readme_is_minimal(self):
         self.assertEqual((ROOT / 'README.md').read_text(),

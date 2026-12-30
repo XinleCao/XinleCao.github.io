@@ -6,11 +6,13 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_BASE = 'https://xinlecao.github.io/'
+MAX_SCHOLAR_PDF_BYTES = 5 * 1024 * 1024
 RECENT_UPDATE_LIMIT = 3
 ALLOWED_HOSTS = {
     'scholar.google.com', 'github.com', 'dblp.org', 'arxiv.org',
     'eprint.iacr.org', 'www.vldb.org', 'doi.org', 'ieeexplore.ieee.org',
-    'jianliu.phd',
+    'jianliu.phd', 'xinlecao.github.io',
 }
 
 
@@ -22,6 +24,8 @@ def safe_url(value):
         raise ValueError('Only explicitly allowlisted public HTTPS links are accepted')
     if u.port not in (None, 443):
         raise ValueError('Unexpected port')
+    if u.hostname == 'xinlecao.github.io' and ('..' in u.path or not u.path.startswith('/')):
+        raise ValueError('Unsafe homepage path')
     return escape(value, quote=True)
 
 
@@ -56,6 +60,18 @@ def validate(data):
             raise ValueError('Authorship marker does not match an author')
         for link in p['links']:
             safe_url(link['url'])
+        if 'pdf' in p or 'page' in p:
+            expected_pdf = f"papers/{p['id']}.pdf"
+            expected_page = f"papers/{p['id']}.html"
+            if p.get('pdf') != expected_pdf or p.get('page') != expected_page:
+                raise ValueError('Hosted paper PDF and citation page must share papers/<id>')
+            if not re.fullmatch(r'20\d{2}/(0[1-9]|1[0-2])', p.get('date', '')):
+                raise ValueError('Invalid Scholar publication date')
+            if not isinstance(p.get('abstract'), str) or len(p['abstract'].strip()) < 80:
+                raise ValueError('Hosted paper needs a public abstract')
+            pdf_file = ROOT / 'site' / expected_pdf
+            if not pdf_file.is_file() or pdf_file.stat().st_size > MAX_SCHOLAR_PDF_BYTES:
+                raise ValueError(f'Missing or oversized hosted PDF: {expected_pdf}')
     for link in data['links']:
         safe_url(link['url'])
 
@@ -298,17 +314,43 @@ def tiers_plate():
       <path class="annotation" d="M196 40Q222 45 208 70L206 62M208 70L216 66"/>''')
 
 
+def expansion_plate():
+    # Balanced RL expansion splits alternating leaves (00, 10) into four-slot child buckets.
+    def bucket4(x, y, w, h, kind):
+        hw, hh = w / 2, h / 2
+        q1, q3 = -w / 4, w / 4
+        return f'''<g transform="translate({x} {y})">
+          <path class="{kind}" d="M{-hw:.1f} {-hh:.1f}Q0 {-hh-0.6:.1f} {hw:.1f} {-hh:.1f}V{hh:.1f}Q0 {hh+0.6:.1f} {-hw:.1f} {hh:.1f}Z"/>
+          <path class="edge" d="M{q1:.1f} {-hh:.1f}V{hh:.1f}M0 {-hh:.1f}V{hh:.1f}M{q3:.1f} {-hh:.1f}V{hh:.1f}"/>
+        </g>'''
+    parts = ['''<path class="wash" d="M12 122Q24 72 64 46Q98 20 120 16Q154 24 176 48Q198 76 175 128Q142 136 122 116Q98 92 67 126Q35 135 12 122Z"/>
+      <path class="edge" d="M120 24L64 47.5M120 24L176 47.5M64 58.5L36 81M64 58.5L92 81M176 58.5L148 81M176 58.5L204 81"/>
+      <path class="route" d="M36 91L21 117M36 91L51 117M148 91L133 117M148 91L163 117"/>
+      <path class="dotted" d="M82 104H102M194 104H214"/>
+      <path class="annotation" d="M64 125Q92 135 120 125L114 122M120 125L115 129"/>
+      <text x="184" y="27">Z=4</text>''']
+    parts.append(bucket4(120, 18, 30, 11, 'blank'))
+    for x in (64, 176):
+        parts.append(bucket4(x, 53, 27, 10.5, 'blank'))
+    for x, kind in ((36, 'blue'), (92, 'blank'), (148, 'blue'), (204, 'blank')):
+        parts.append(bucket4(x, 86, 24, 10, kind))
+    for x in (21, 51, 133, 163):
+        parts.append(bucket4(x, 122, 21, 9.5, 'copper'))
+    return plate(''.join(parts))
+
+
 LEAD_PAPERS = ('grove', 'omap')
 PLATES = {
     'grove': graph_plate, 'omap': tree_plate, 'ndss2027': margin_plate,
     'interoperability': interoperability_plate, 'fd': dependency_plate,
     'frequency': frequency_plate, 'cryptanalysis': inspection_plate,
-    'zkcmp': payment_plate, 'ndope': order_plate, 'sylva': proximity_plate,
+    'zkcmp': payment_plate, 'path-oram-expansion': expansion_plate,
+    'ndope': order_plate, 'sylva': proximity_plate,
     'tieredomap': tiers_plate,
 }
 
 
-def publication(p, name):
+def format_authors(p, name):
     authors = []
     for author in p['authors']:
         text = escape(author)
@@ -319,17 +361,89 @@ def publication(p, name):
         if author in p['corresponding']:
             text += '<sup aria-label="corresponding author">†</sup>'
         authors.append(text)
+    return ', '.join(authors)
+
+
+def publication(p, name):
     note = f'<span class="pub-note">{escape(p["note"])}</span>' if p['note'] else ''
     links = ''.join(link(item, arrow=True) for item in p['links'])
     draw = PLATES.get(p['id'])
     figure = draw() if draw else ''
     feature = ' data-illustrated' if draw else ''
+    title_url = f"{PUBLIC_BASE}{p['page']}" if p.get('page') else p['links'][0]['url']
     return f'''<li class="publication" id="pub-{p['id']}"{feature}>
       {figure}<p class="venue">{escape(p['venue'])} <span class="pub-year">{escape(p['year'])}</span>{note}</p>
-      <h3 class="pub-title"><a href="{safe_url(p['links'][0]['url'])}">{escape(p['title'])}</a></h3>
-      <p class="authors">{', '.join(authors)}</p>
+      <h3 class="pub-title"><a href="{safe_url(title_url)}">{escape(p['title'])}</a></h3>
+      <p class="authors">{format_authors(p, name)}</p>
       <div class="pub-links" aria-label="Resources for {escape(p['title'], quote=True)}">{links}</div>
     </li>'''
+
+
+def render_paper_page(p, data):
+    name = escape(data['name'])
+    title = escape(p['title'])
+    title_attr = escape(p['title'], quote=True)
+    pdf_url = safe_url(f"{PUBLIC_BASE}{p['pdf']}")
+    page_url = safe_url(f"{PUBLIC_BASE}{p['page']}")
+    author_metas = '\n  '.join(
+        f'<meta name="citation_author" content="{escape(a, quote=True)}">'
+        for a in p['authors']
+    )
+    report_metas = ''
+    if p.get('report_number'):
+        report_metas = (
+            '\n  <meta name="citation_technical_report_institution" content="Cryptology ePrint Archive">'
+            f'\n  <meta name="citation_technical_report_number" content="{escape(p["report_number"], quote=True)}">'
+        )
+    note = f'<span class="pub-note">{escape(p["note"])}</span>' if p['note'] else ''
+    links = ''.join(link(item, arrow=True) for item in p['links'])
+    marks = [m for ok, m in ((bool(p['equal']), '* Equal contribution'),
+                             (bool(p['corresponding']), '† Corresponding author')) if ok]
+    legend = f'<p class="authors" style="margin-top:4px;font-size:12.5px">{escape(" · ".join(marks))}</p>' if marks else ''
+    draw = PLATES.get(p['id'])
+    figure = draw() if draw else ''
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{escape(p['abstract'][:220], quote=True)}">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="citation_title" content="{title_attr}">
+  {author_metas}
+  <meta name="citation_publication_date" content="{escape(p['date'], quote=True)}">{report_metas}
+  <meta name="citation_pdf_url" content="{pdf_url}">
+  <link rel="canonical" href="{page_url}">
+  <title>{title} | {name}</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="{PUBLIC_BASE}" aria-label="{name}">{MONOGRAM}</a>
+      <nav aria-label="Paper navigation">
+        <a href="{PUBLIC_BASE}#preprints">← All publications</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap paper-main" id="main">
+    <article class="publication" data-illustrated style="padding-top:8px">
+      {figure}<p class="venue">{escape(p['venue'])} <span class="pub-year">{escape(p['year'])}</span>{note}</p>
+      <h1 class="pub-title">{title}</h1>
+      <p class="authors">{format_authors(p, data['name'])}</p>
+      <div class="pub-links" aria-label="Resources for {title_attr}">{links}</div>
+    </article>
+    {legend}
+    <section class="paper-abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>{escape(p['abstract'])}</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p><a href="{PUBLIC_BASE}">{name}</a></p><a href="{pdf_url}">Download PDF ↗</a></div></footer>
+</body>
+</html>
+'''
 
 
 def advisor_text(text, advisor):
@@ -433,7 +547,14 @@ def main():
         if not (ROOT / 'site/assets' / asset).is_file():
             raise FileNotFoundError(f'Missing public asset: {asset}')
     (ROOT / 'site/index.html').write_text(html, encoding='utf-8')
-    print(f'Built site/index.html with {len(data["publications"])} selected publications.')
+    paper_pages = 0
+    for p in data['publications'] + data.get('preprints', []):
+        if p.get('page'):
+            target = ROOT / 'site' / p['page']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(render_paper_page(p, data), encoding='utf-8')
+            paper_pages += 1
+    print(f'Built site/index.html with {len(data["publications"])} selected publications and {paper_pages} citation pages.')
 
 
 if __name__ == '__main__':

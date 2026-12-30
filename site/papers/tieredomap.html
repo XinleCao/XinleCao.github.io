@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oblivious map (OMAP) is a fundamental primitive for encrypted databases, yet existing designs largely adhere to a uniform worst-case principle: every record incurs nearly the same time to retrieve, regardless of how ofte">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="citation_title" content="TieredOMap: Skewness-Aware Oblivious Map">
+  <meta name="citation_author" content="Juan Li">
+  <meta name="citation_author" content="Xinle Cao">
+  <meta name="citation_author" content="Huazhen Yu">
+  <meta name="citation_author" content="Qianru Wang">
+  <meta name="citation_author" content="Shuyuan Zheng">
+  <meta name="citation_author" content="Jian Liu">
+  <meta name="citation_publication_date" content="2026/06">
+  <meta name="citation_technical_report_institution" content="Cryptology ePrint Archive">
+  <meta name="citation_technical_report_number" content="2026/823">
+  <meta name="citation_pdf_url" content="https://xinlecao.github.io/papers/tieredomap.pdf">
+  <link rel="canonical" href="https://xinlecao.github.io/papers/tieredomap.html">
+  <title>TieredOMap: Skewness-Aware Oblivious Map | Xinle Cao</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="https://xinlecao.github.io/" aria-label="Xinle Cao"><svg viewBox="0 0 80 46" width="69" height="40" fill="currentColor" aria-hidden="true">
+  <path d="M2 15C10 5 15 2 20 8C25 14 24 34 36 36C39 37 41 36 43 35C38 40 31 40 27 35C19 25 19 7 14 9C11 9 6 13 2 15Z"/>
+  <path d="M2 39C8 28 33 8 44 4C46 4 47 4 46 5C33 13 16 27 8 37C5 41 3 41 2 39Z"/>
+  <path d="M59 18C69 6 66 3 58 8C45 16 34 36 48 34C55 33 66 26 77 18C69 27 46 45 39 34C32 24 54 3 65 3C75 3 65 17 59 18Z"/>
+  <path d="M9 44Q30 38 62 38Q29 41 9 44Z"/>
+</svg></a>
+      <nav aria-label="Paper navigation">
+        <a href="https://xinlecao.github.io/#preprints">← All publications</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap paper-main" id="main">
+    <article class="publication" data-illustrated style="padding-top:8px">
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M14 103L71 73L231 96L168 134Z"/>
+      <path class="blank" d="M18 94L81 65L225 86L225 96L164 129L18 106Z"/>
+      <path class="blue" d="M18 94L81 64L225 86L164 119Z"/>
+      <path class="edge" d="M164 119V129M48 100L109 68M76 104L136 73M105 109L165 77M135 114L194 81M37 84L184 108M59 74L205 96"/>
+      <path class="echo" d="M22 98L28 104M29 99L35 106M36 100L42 108M43 101L49 109M51 102L57 110M58 103L64 111M101 112L110 119M109 113L118 120M119 114L127 121M129 116L137 123M140 118L148 125M149 120L156 126"/>
+      <path class="dotted" d="M67 55L67 91M150 63L150 100M184 48L184 82"/>
+      <path class="blank" d="M67 44L103 25L184 37V47L150 66L67 54Z"/>
+      <path class="copper" d="M67 44L103 25L184 37L150 56Z"/>
+      <path class="annotation" d="M96 48L130 29M122 52L157 33M84 35L166 47"/>
+      <path class="edge" d="M150 56V66M47 72C22 28 42 13 82 21L73 25M82 21L76 14"/>
+      <path class="echo" d="M42 67Q22 31 49 22M70 48L76 54M76 48L83 55M83 49L91 56"/>
+      <path class="annotation" d="M196 40Q222 45 208 70L206 62M208 70L216 66"/></svg><p class="venue">IACR ePrint <span class="pub-year">2026</span><span class="pub-note">2026/823</span></p>
+      <h1 class="pub-title">TieredOMap: Skewness-Aware Oblivious Map</h1>
+      <p class="authors">Juan Li, <strong>Xinle Cao</strong><sup aria-label="corresponding author">†</sup>, Huazhen Yu, Qianru Wang, Shuyuan Zheng, Jian Liu</p>
+      <div class="pub-links" aria-label="Resources for TieredOMap: Skewness-Aware Oblivious Map"><a href="https://xinlecao.github.io/papers/tieredomap.pdf" rel="noopener noreferrer">PDF<span class="arrow" aria-hidden="true">↗</span></a><a href="https://eprint.iacr.org/2026/823" rel="noopener noreferrer">ePrint<span class="arrow" aria-hidden="true">↗</span></a></div>
+    </article>
+    <p class="authors" style="margin-top:4px;font-size:12.5px">† Corresponding author</p>
+    <section class="paper-abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Oblivious map (OMAP) is a fundamental primitive for encrypted databases, yet existing designs largely adhere to a uniform worst-case principle: every record incurs nearly the same time to retrieve, regardless of how often it is queried. Real-world workloads, however, are typically highly skewed, with a small hot set accounting for most requests. We argue that such skewness should be leveraged as a first-class design signal for oblivious retrieval, rather than treated solely as leakage to conceal. We present TIEREDOMAP, the first skewness-aware framework for OMAP, opening up a new design space for improving OMAP performance. TIEREDOMAP separates hot and cold records into separate and independent OMAP components to enable more efficient access to hot records without weakening the security guarantees of standard OMAPs. Moreover, its design naturally supports further performance gains under a small, explicit relaxation of security. To make TIEREDOMAP more practical, we also develop a complete mechanism to support dynamic workloads with evolving hot sets. Overall, our results show that oblivious accesses to records need not be governed solely by uniform worst-case behavior, and that skewness-aware structure represents a promising new direction orthogonal to existing OMAP design principles.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p><a href="https://xinlecao.github.io/">Xinle Cao</a></p><a href="https://xinlecao.github.io/papers/tieredomap.pdf">Download PDF ↗</a></div></footer>
+</body>
+</html>

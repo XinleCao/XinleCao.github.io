@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Path ORAM is a well-known oblivious RAM protocol widely used to hide access patterns in outsourced cloud storage. It stores encrypted data blocks on the server in a complete binary tree of capacity-Z buckets paired with ">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="citation_title" content="A Tight Bucket-Capacity Analysis of Online Path ORAM Expansion">
+  <meta name="citation_author" content="Xinle Cao">
+  <meta name="citation_author" content="Menghong Li">
+  <meta name="citation_author" content="Shuyuan Zheng">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_pdf_url" content="https://xinlecao.github.io/papers/path-oram-expansion.pdf">
+  <link rel="canonical" href="https://xinlecao.github.io/papers/path-oram-expansion.html">
+  <title>A Tight Bucket-Capacity Analysis of Online Path ORAM Expansion | Xinle Cao</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="https://xinlecao.github.io/" aria-label="Xinle Cao"><svg viewBox="0 0 80 46" width="69" height="40" fill="currentColor" aria-hidden="true">
+  <path d="M2 15C10 5 15 2 20 8C25 14 24 34 36 36C39 37 41 36 43 35C38 40 31 40 27 35C19 25 19 7 14 9C11 9 6 13 2 15Z"/>
+  <path d="M2 39C8 28 33 8 44 4C46 4 47 4 46 5C33 13 16 27 8 37C5 41 3 41 2 39Z"/>
+  <path d="M59 18C69 6 66 3 58 8C45 16 34 36 48 34C55 33 66 26 77 18C69 27 46 45 39 34C32 24 54 3 65 3C75 3 65 17 59 18Z"/>
+  <path d="M9 44Q30 38 62 38Q29 41 9 44Z"/>
+</svg></a>
+      <nav aria-label="Paper navigation">
+        <a href="https://xinlecao.github.io/#preprints">← All publications</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap paper-main" id="main">
+    <article class="publication" data-illustrated style="padding-top:8px">
+      <svg class="plate" viewBox="0 0 240 144" fill="none" aria-hidden="true"
+        stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"><path class="wash" d="M12 122Q24 72 64 46Q98 20 120 16Q154 24 176 48Q198 76 175 128Q142 136 122 116Q98 92 67 126Q35 135 12 122Z"/>
+      <path class="edge" d="M120 24L64 47.5M120 24L176 47.5M64 58.5L36 81M64 58.5L92 81M176 58.5L148 81M176 58.5L204 81"/>
+      <path class="route" d="M36 91L21 117M36 91L51 117M148 91L133 117M148 91L163 117"/>
+      <path class="dotted" d="M82 104H102M194 104H214"/>
+      <path class="annotation" d="M64 125Q92 135 120 125L114 122M120 125L115 129"/>
+      <text x="184" y="27">Z=4</text><g transform="translate(120 18)">
+          <path class="blank" d="M-15.0 -5.5Q0 -6.1 15.0 -5.5V5.5Q0 6.1 -15.0 5.5Z"/>
+          <path class="edge" d="M-7.5 -5.5V5.5M0 -5.5V5.5M7.5 -5.5V5.5"/>
+        </g><g transform="translate(64 53)">
+          <path class="blank" d="M-13.5 -5.2Q0 -5.8 13.5 -5.2V5.2Q0 5.8 -13.5 5.2Z"/>
+          <path class="edge" d="M-6.8 -5.2V5.2M0 -5.2V5.2M6.8 -5.2V5.2"/>
+        </g><g transform="translate(176 53)">
+          <path class="blank" d="M-13.5 -5.2Q0 -5.8 13.5 -5.2V5.2Q0 5.8 -13.5 5.2Z"/>
+          <path class="edge" d="M-6.8 -5.2V5.2M0 -5.2V5.2M6.8 -5.2V5.2"/>
+        </g><g transform="translate(36 86)">
+          <path class="blue" d="M-12.0 -5.0Q0 -5.6 12.0 -5.0V5.0Q0 5.6 -12.0 5.0Z"/>
+          <path class="edge" d="M-6.0 -5.0V5.0M0 -5.0V5.0M6.0 -5.0V5.0"/>
+        </g><g transform="translate(92 86)">
+          <path class="blank" d="M-12.0 -5.0Q0 -5.6 12.0 -5.0V5.0Q0 5.6 -12.0 5.0Z"/>
+          <path class="edge" d="M-6.0 -5.0V5.0M0 -5.0V5.0M6.0 -5.0V5.0"/>
+        </g><g transform="translate(148 86)">
+          <path class="blue" d="M-12.0 -5.0Q0 -5.6 12.0 -5.0V5.0Q0 5.6 -12.0 5.0Z"/>
+          <path class="edge" d="M-6.0 -5.0V5.0M0 -5.0V5.0M6.0 -5.0V5.0"/>
+        </g><g transform="translate(204 86)">
+          <path class="blank" d="M-12.0 -5.0Q0 -5.6 12.0 -5.0V5.0Q0 5.6 -12.0 5.0Z"/>
+          <path class="edge" d="M-6.0 -5.0V5.0M0 -5.0V5.0M6.0 -5.0V5.0"/>
+        </g><g transform="translate(21 122)">
+          <path class="copper" d="M-10.5 -4.8Q0 -5.3 10.5 -4.8V4.8Q0 5.3 -10.5 4.8Z"/>
+          <path class="edge" d="M-5.2 -4.8V4.8M0 -4.8V4.8M5.2 -4.8V4.8"/>
+        </g><g transform="translate(51 122)">
+          <path class="copper" d="M-10.5 -4.8Q0 -5.3 10.5 -4.8V4.8Q0 5.3 -10.5 4.8Z"/>
+          <path class="edge" d="M-5.2 -4.8V4.8M0 -4.8V4.8M5.2 -4.8V4.8"/>
+        </g><g transform="translate(133 122)">
+          <path class="copper" d="M-10.5 -4.8Q0 -5.3 10.5 -4.8V4.8Q0 5.3 -10.5 4.8Z"/>
+          <path class="edge" d="M-5.2 -4.8V4.8M0 -4.8V4.8M5.2 -4.8V4.8"/>
+        </g><g transform="translate(163 122)">
+          <path class="copper" d="M-10.5 -4.8Q0 -5.3 10.5 -4.8V4.8Q0 5.3 -10.5 4.8Z"/>
+          <path class="edge" d="M-5.2 -4.8V4.8M0 -4.8V4.8M5.2 -4.8V4.8"/>
+        </g></svg><p class="venue">Preprint <span class="pub-year">2026</span><span class="pub-note">Dec 2026</span></p>
+      <h1 class="pub-title">A Tight Bucket-Capacity Analysis of Online Path ORAM Expansion</h1>
+      <p class="authors"><strong>Xinle Cao</strong>, Menghong Li, Shuyuan Zheng</p>
+      <div class="pub-links" aria-label="Resources for A Tight Bucket-Capacity Analysis of Online Path ORAM Expansion"><a href="https://xinlecao.github.io/papers/path-oram-expansion.pdf" rel="noopener noreferrer">PDF<span class="arrow" aria-hidden="true">↗</span></a></div>
+    </article>
+    
+    <section class="paper-abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Path ORAM is a well-known oblivious RAM protocol widely used to hide access patterns in outsourced cloud storage. It stores encrypted data blocks on the server in a complete binary tree of capacity-Z buckets paired with a small client stash. In its standard form, this tree is fixed at setup, so once stored data exceeds the initial capacity, the client must rebuild the entire tree and interrupt query processing. To avoid full rebuilds, Bahi et al. (EUROCRYPT 2026) proposed Resizable Path ORAM (RPO), the first provable scheme that expands the tree incrementally across ongoing queries. However, RPO expands the tree in an unbalanced manner and permanently enlarges every bucket from the tight static minimum Z = 4 to Z = 6 to prove negligible stash overflow, making it costly in both storage and communication. An open problem is whether a more balanced expansion can better fit Path ORAM and preserve its static bucket capacity. In this paper, we study this question and provide a formal analysis and proof. Specifically, we prove that expanding the tree in the standard reverse-lexicographic order guarantees negligible stash-overflow probability for Path ORAM at Z = 4 without steady-state bandwidth overhead. Matching this static minimum removes the permanent bucket-size penalty of resizability, allowing Path ORAM to expand online seamlessly.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p><a href="https://xinlecao.github.io/">Xinle Cao</a></p><a href="https://xinlecao.github.io/papers/path-oram-expansion.pdf">Download PDF ↗</a></div></footer>
+</body>
+</html>

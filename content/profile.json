@@ -87,25 +87,55 @@
   ],
   "preprints": [
     {
-      "id": "ndope", "year": "2026", "venue": "IACR ePrint", "note": "2026/3305",
+      "id": "path-oram-expansion", "year": "2026", "date": "2026/12", "venue": "Preprint", "note": "Dec 2026",
+      "title": "A Tight Bucket-Capacity Analysis of Online Path ORAM Expansion",
+      "authors": ["Xinle Cao", "Menghong Li", "Shuyuan Zheng"],
+      "equal": [], "corresponding": [],
+      "pdf": "papers/path-oram-expansion.pdf",
+      "page": "papers/path-oram-expansion.html",
+      "abstract": "Path ORAM is a well-known oblivious RAM protocol widely used to hide access patterns in outsourced cloud storage. It stores encrypted data blocks on the server in a complete binary tree of capacity-Z buckets paired with a small client stash. In its standard form, this tree is fixed at setup, so once stored data exceeds the initial capacity, the client must rebuild the entire tree and interrupt query processing. To avoid full rebuilds, Bahi et al. (EUROCRYPT 2026) proposed Resizable Path ORAM (RPO), the first provable scheme that expands the tree incrementally across ongoing queries. However, RPO expands the tree in an unbalanced manner and permanently enlarges every bucket from the tight static minimum Z = 4 to Z = 6 to prove negligible stash overflow, making it costly in both storage and communication. An open problem is whether a more balanced expansion can better fit Path ORAM and preserve its static bucket capacity. In this paper, we study this question and provide a formal analysis and proof. Specifically, we prove that expanding the tree in the standard reverse-lexicographic order guarantees negligible stash-overflow probability for Path ORAM at Z = 4 without steady-state bandwidth overhead. Matching this static minimum removes the permanent bucket-size penalty of resizability, allowing Path ORAM to expand online seamlessly.",
+      "links": [
+        {"label": "PDF", "url": "https://xinlecao.github.io/papers/path-oram-expansion.pdf"}
+      ]
+    },
+    {
+      "id": "ndope", "year": "2026", "date": "2026/12", "venue": "IACR ePrint", "note": "2026/3305", "report_number": "2026/3305",
       "title": "A Note on the Security of Non-Deterministic Order-Preserving Encryption",
       "authors": ["Xinle Cao", "Weiqi Feng", "Jian Liu"],
       "equal": [], "corresponding": ["Xinle Cao"],
-      "links": [{"label": "Preprint", "url": "https://eprint.iacr.org/2026/3305"}]
+      "pdf": "papers/ndope.pdf",
+      "page": "papers/ndope.html",
+      "abstract": "As an important technique for performing range queries in encrypted databases, order-preserving encryption (OPE) has been studied for over twenty years. However, its security is still unclear and controversial. Specifically, as deterministic OPE schemes (which directly leak plaintext frequency) have been extensively proven insecure and should not be deployed, a body of work in the last decade focuses on non-deterministic OPE to enhance the security and suggests it as a new promising direction. However, the security of non-deterministic OPE remains questionable to date. All existing non-deterministic OPE schemes actually follow a security notion named indistinguishability under frequency-analyzing ordered chosen-plaintext attack (IND-FAOCPA), which has been formally proven unachievable in its standard form. Moreover, these schemes were empirically broken in real-world datasets even under a very weak and practical threat model. These raise a crucial open problem: Can non-deterministic OPE provide meaningful security guarantees in practice? In this paper, we propose an achievable security notion for non-deterministic OPE named indistinguishability under chosen-distribution attack (IND-CDA) to define distribution-hiding OPE, which implies that an OPE scheme leaks nothing about the plaintext distribution when plaintexts are independently sampled from the same underlying distribution. To demonstrate that this notion is achievable, we provide formal security proofs for two methods to construct distribution-hiding OPE.",
+      "links": [
+        {"label": "PDF", "url": "https://xinlecao.github.io/papers/ndope.pdf"},
+        {"label": "ePrint", "url": "https://eprint.iacr.org/2026/3305"}
+      ]
     },
     {
-      "id": "sylva", "year": "2026", "venue": "IACR ePrint", "note": "2026/3272",
+      "id": "sylva", "year": "2026", "date": "2026/12", "venue": "IACR ePrint", "note": "2026/3272", "report_number": "2026/3272",
       "title": "Sylva: Doubly Oblivious Approximate Nearest Neighbor Search with Proximity Graphs",
       "authors": ["Jingwen Shi", "Jiayang Chen", "Jiahao Huang", "Xinle Cao", "Hui Li", "Jinfei Liu", "Jian Liu"],
       "equal": ["Jingwen Shi", "Jiayang Chen"], "corresponding": ["Xinle Cao", "Hui Li"],
-      "links": [{"label": "Preprint", "url": "https://eprint.iacr.org/2026/3272"}]
+      "pdf": "papers/sylva.pdf",
+      "page": "papers/sylva.html",
+      "abstract": "Encrypted approximate nearest neighbor (ANN) search has recently become a promising direction in the systems community, with the rapid adoption of vector databases. In this setting, data owners outsource their private vectors to an untrusted server for elastic cloud resources. They apply encryption and cryptographic primitives to prevent sensitive information leakage to the server. In particular, they seek to defend against access-pattern leakage via oblivious ANN search, which remains challenging to make practical. In this work, we propose a new oblivious vector database named SYLVA to address this problem. It integrates trusted hardware and adapts graph-based ANN search accordingly to minimize calls to expensive cryptographic primitives. Moreover, it extensively optimizes the underlying obliviousness engine for low-latency execution. Together, these designs achieve three key goals: (1) a stateless client that queries in a single round trip without storing heavy state, (2) strict security through double obliviousness that hides access patterns both outside and inside the trusted hardware, and (3) practical query processing with millisecond-scale latency at high accuracy. Our experiments on real-world benchmarks show that SYLVA consistently uses less memory than existing baselines and cuts query latency by up to an order of magnitude.",
+      "links": [
+        {"label": "PDF", "url": "https://xinlecao.github.io/papers/sylva.pdf"},
+        {"label": "ePrint", "url": "https://eprint.iacr.org/2026/3272"}
+      ]
     },
     {
-      "id": "tieredomap", "year": "2026", "venue": "IACR ePrint", "note": "2026/823",
+      "id": "tieredomap", "year": "2026", "date": "2026/06", "venue": "IACR ePrint", "note": "2026/823", "report_number": "2026/823",
       "title": "TieredOMap: Skewness-Aware Oblivious Map",
       "authors": ["Juan Li", "Xinle Cao", "Huazhen Yu", "Qianru Wang", "Shuyuan Zheng", "Jian Liu"],
       "equal": [], "corresponding": ["Xinle Cao"],
-      "links": [{"label": "Preprint", "url": "https://eprint.iacr.org/2026/823"}]
+      "pdf": "papers/tieredomap.pdf",
+      "page": "papers/tieredomap.html",
+      "abstract": "Oblivious map (OMAP) is a fundamental primitive for encrypted databases, yet existing designs largely adhere to a uniform worst-case principle: every record incurs nearly the same time to retrieve, regardless of how often it is queried. Real-world workloads, however, are typically highly skewed, with a small hot set accounting for most requests. We argue that such skewness should be leveraged as a first-class design signal for oblivious retrieval, rather than treated solely as leakage to conceal. We present TIEREDOMAP, the first skewness-aware framework for OMAP, opening up a new design space for improving OMAP performance. TIEREDOMAP separates hot and cold records into separate and independent OMAP components to enable more efficient access to hot records without weakening the security guarantees of standard OMAPs. Moreover, its design naturally supports further performance gains under a small, explicit relaxation of security. To make TIEREDOMAP more practical, we also develop a complete mechanism to support dynamic workloads with evolving hot sets. Overall, our results show that oblivious accesses to records need not be governed solely by uniform worst-case behavior, and that skewness-aware structure represents a promising new direction orthogonal to existing OMAP design principles.",
+      "links": [
+        {"label": "PDF", "url": "https://xinlecao.github.io/papers/tieredomap.pdf"},
+        {"label": "ePrint", "url": "https://eprint.iacr.org/2026/823"}
+      ]
     }
   ],
   "experience": [
