@@ -33,6 +33,17 @@ class SiteTests(unittest.TestCase):
     def test_generated_page_is_current(self):
         self.assertEqual((ROOT / 'site/index.html').read_text(), self.html)
 
+    def test_search_console_and_sitemap(self):
+        head = self.html.split('</head>', 1)[0]
+        self.assertEqual(head.count('name="google-site-verification"'), 1)
+        root = ET.parse(ROOT / 'site/sitemap.xml').getroot()
+        ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+        self.assertEqual(root.tag, ns + 'urlset')
+        urls = [e.text for e in root.findall(f'{ns}url/{ns}loc')]
+        pages = sorted((ROOT / 'site/papers').glob('*.html'))
+        expected = [builder.PUBLIC_BASE] + [builder.PUBLIC_BASE + 'papers/' + p.name for p in pages]
+        self.assertCountEqual(urls, expected)
+
     def test_paper_illustrations(self):
         papers = self.data['publications'] + self.data['preprints']
         drawings = set()
@@ -123,7 +134,7 @@ class SiteTests(unittest.TestCase):
     def test_public_file_allowlist(self):
         actual = {str(p.relative_to(ROOT / 'site')) for p in (ROOT / 'site').rglob('*') if p.is_file()}
         self.assertEqual(actual, {
-            'index.html', '.nojekyll',
+            'index.html', '.nojekyll', 'sitemap.xml',
             'assets/style.css', 'assets/portrait.png', 'assets/favicon.svg',
             'papers/path-oram-expansion.pdf', 'papers/path-oram-expansion.html',
             'papers/ndope.pdf', 'papers/ndope.html',
@@ -138,7 +149,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(set(filter(None, paths)), {
             '.gitignore', '.github/workflows/pages.yml', 'README.md',
             'content/profile.json', 'scripts/build_site.py', 'tests/test_site.py',
-            'site/index.html', 'site/.nojekyll', 'site/assets/style.css',
+            'site/index.html', 'site/.nojekyll', 'site/sitemap.xml', 'site/assets/style.css',
             'site/assets/portrait.png', 'site/assets/favicon.svg',
             'site/papers/path-oram-expansion.pdf', 'site/papers/path-oram-expansion.html',
             'site/papers/ndope.pdf', 'site/papers/ndope.html',

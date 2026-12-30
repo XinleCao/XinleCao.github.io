@@ -479,6 +479,7 @@ def render(data):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(data['description'], quote=True)}">
+  <meta name="google-site-verification" content="itoAx4IxX-QdgJkT_2EcQEB_0vKoxqswbeWwVyIt-go" />
   <meta name="theme-color" content="#fcfbf7">
   <title>{name} | Data Security &amp; Privacy</title>
   <link rel="stylesheet" href="assets/style.css">
@@ -547,14 +548,19 @@ def main():
         if not (ROOT / 'site/assets' / asset).is_file():
             raise FileNotFoundError(f'Missing public asset: {asset}')
     (ROOT / 'site/index.html').write_text(html, encoding='utf-8')
-    paper_pages = 0
+    urls = [PUBLIC_BASE]
     for p in data['publications'] + data.get('preprints', []):
         if p.get('page'):
             target = ROOT / 'site' / p['page']
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render_paper_page(p, data), encoding='utf-8')
-            paper_pages += 1
-    print(f'Built site/index.html with {len(data["publications"])} selected publications and {paper_pages} citation pages.')
+            urls.append(safe_url(PUBLIC_BASE + p['page']))
+    entries = ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls)
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               f'{entries}</urlset>\n')
+    (ROOT / 'site/sitemap.xml').write_text(sitemap, encoding='utf-8')
+    print(f'Built site/index.html with {len(data["publications"])} selected publications and {len(urls)-1} citation pages.')
 
 
 if __name__ == '__main__':
