@@ -135,7 +135,7 @@ class SiteTests(unittest.TestCase):
         actual = {str(p.relative_to(ROOT / 'site')) for p in (ROOT / 'site').rglob('*') if p.is_file()}
         self.assertEqual(actual, {
             'index.html', '.nojekyll', 'sitemap.xml',
-            'assets/style.css', 'assets/portrait.png', 'assets/favicon.svg',
+            'assets/style.css', 'assets/portrait.png', 'assets/favicon.svg', 'assets/lakeside.svg',
             'papers/path-oram-expansion.pdf', 'papers/path-oram-expansion.html',
             'papers/ndope.pdf', 'papers/ndope.html',
             'papers/sylva.pdf', 'papers/sylva.html',
@@ -150,7 +150,7 @@ class SiteTests(unittest.TestCase):
             '.gitignore', '.github/workflows/pages.yml', 'README.md',
             'content/profile.json', 'scripts/build_site.py', 'tests/test_site.py',
             'site/index.html', 'site/.nojekyll', 'site/sitemap.xml', 'site/assets/style.css',
-            'site/assets/portrait.png', 'site/assets/favicon.svg',
+            'site/assets/portrait.png', 'site/assets/favicon.svg', 'site/assets/lakeside.svg',
             'site/papers/path-oram-expansion.pdf', 'site/papers/path-oram-expansion.html',
             'site/papers/ndope.pdf', 'site/papers/ndope.html',
             'site/papers/sylva.pdf', 'site/papers/sylva.html',

@@ -370,6 +370,8 @@ def publication(p, name):
     draw = PLATES.get(p['id'])
     figure = draw() if draw else ''
     feature = ' data-illustrated' if draw else ''
+    if p['id'] in LEAD_PAPERS:
+        feature += ' data-featured'
     title_url = f"{PUBLIC_BASE}{p['page']}" if p.get('page') else p['links'][0]['url']
     return f'''<li class="publication" id="pub-{p['id']}"{feature}>
       {figure}<p class="venue">{escape(p['venue'])} <span class="pub-year">{escape(p['year'])}</span>{note}</p>
@@ -455,7 +457,7 @@ def render(data):
     validate(data)
     name = escape(data['name'])
     email = escape(data['email'], quote=True)
-    biography = '\n'.join(f'<p class="bio">{advisor_text(p, data["advisor"])}</p>' for p in data['bio'])
+    biography = '\n        '.join(f'<p class="bio">{advisor_text(p, data["advisor"])}</p>' for p in data['bio'])
     links = ''.join(link(item) for item in data['links'])
     news = '\n'.join(f'<div class="news-row"><time>{escape(n["date"])}</time><p>{escape(n["text"])}</p></div>' for n in data['news'][:RECENT_UPDATE_LIMIT])
     research = '\n'.join(f'<article><h3>{escape(r["title"])}</h3><p>{escape(r["text"])}</p></article>' for r in data['research'])
@@ -506,8 +508,12 @@ def render(data):
         <h1 id="profile-title">{name}<span class="name-zh" lang="zh-Hans">{escape(data['name_zh'])}</span></h1>
         <p class="position">{escape(data['role']).replace(' · ', '<span> · </span><wbr>')}</p>
       </div>
-      <img class="portrait" src="assets/portrait.png" width="190" height="190" alt="Xinle Cao" fetchpriority="high">
-      <div class="profile-bio">{biography}</div>
+      <div class="frontispiece">
+        <img class="portrait" src="assets/portrait.png" width="190" height="190" alt="Xinle Cao" fetchpriority="high">
+      </div>
+      <div class="profile-bio">
+        {biography}
+      </div>
       <div class="profile-links" role="group" aria-label="Academic links"><a class="email" href="mailto:{email}"><svg width="17" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="16" height="12" rx="2"/><path d="m2 2 7 6 7-6"/></svg>{email}</a>{links}</div>
     </section>
     <section class="news" id="news" aria-labelledby="news-title">
@@ -544,7 +550,7 @@ def render(data):
 def main():
     data = json.loads((ROOT / 'content/profile.json').read_text(encoding='utf-8'))
     html = render(data)
-    for asset in ('portrait.png', 'style.css', 'favicon.svg'):
+    for asset in ('portrait.png', 'style.css', 'favicon.svg', 'lakeside.svg'):
         if not (ROOT / 'site/assets' / asset).is_file():
             raise FileNotFoundError(f'Missing public asset: {asset}')
     (ROOT / 'site/index.html').write_text(html, encoding='utf-8')

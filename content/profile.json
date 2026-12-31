@@ -4,13 +4,13 @@
   "email": "xinle@zju.edu.cn",
   "advisor": {"label": "Jian Liu", "url": "https://jianliu.phd/"},
   "affiliation": "Ant Group · Zhejiang University",
-  "role": "Researcher at Ant Group · Joint postdoctoral researcher at Zhejiang University",
+  "role": "Associate Researcher at Ant Group · Joint postdoctoral researcher at Zhejiang University",
   "research_tagline": "Data security & privacy-preserving systems",
-  "description": "Xinle Cao researches encrypted databases, oblivious data structures, and privacy-preserving query processing.",
+  "description": "Xinle Cao researches encrypted databases, oblivious data structures, data agents, and security for AI systems.",
   "updated": "December 2026",
   "bio": [
-    "I study what access patterns reveal about encrypted data. I build oblivious data structures for database queries, graph processing, and private retrieval in AI systems.",
-    "I received my Ph.D. in Cyberspace Security from Zhejiang University in 2025, advised by Jian Liu."
+    "I am an associate researcher at Ant Group and a joint postdoctoral researcher at Zhejiang University. Before that, I received my Ph.D. in Cyberspace Security from Zhejiang University in 2025, advised by Jian Liu, and my B.Sc. in Information and Computing Science from Zhejiang University in 2020.",
+    "My research focuses on data security and data management systems. In particular, I work on encrypted databases and oblivious data structures, ranging from leakage analysis to practical protocols for relational, graph, and vector queries. More recently, I also explore data agents and security for AI systems."
   ],
   "links": [
     {"label": "Google Scholar", "url": "https://scholar.google.com/citations?user=2JKA6WAAAAAJ&hl=en"},
@@ -23,9 +23,9 @@
     {"date": "Sep 2026", "text": "Selected for the 2026 CCF Doctoral Dissertation Incentive Program (Database Technical Committee recommendation)."}
   ],
   "research": [
-    {"title": "Encrypted databases", "text": "Understanding information leakage and designing secure protocols for expressive queries and database maintenance."},
-    {"title": "Oblivious data structures", "text": "Making access-pattern protection practical through efficient ORAM, oblivious maps, and graph processing."},
-    {"title": "Data security for AI", "text": "Exploring privacy-preserving retrieval and secure data access for AI systems, alongside work on model security."}
+    {"title": "Encrypted databases", "text": "Analyzing information leakage and designing practical protocols for secure query processing and outsourced data management."},
+    {"title": "Oblivious data structures", "text": "Making access-pattern protection practical across ORAM, oblivious maps, graph processing, and vector search."},
+    {"title": "AI & data systems", "text": "Exploring reliable data agents for complex databases alongside privacy-preserving retrieval and security for AI systems."}
   ],
   "publications": [
     {
@@ -139,7 +139,7 @@
     }
   ],
   "experience": [
-    {"period": "Jul 2025 — present", "institution": "Ant Group · Zhejiang University", "detail": "Researcher at Ant Group; joint postdoctoral researcher with Zhejiang University."},
+    {"period": "Jul 2025 — present", "institution": "Ant Group · Zhejiang University", "detail": "Associate Researcher at Ant Group; joint postdoctoral researcher with Zhejiang University."},
     {"period": "Sep 2020 — Jun 2025", "institution": "Zhejiang University", "detail": "Ph.D. in Cyberspace Security · Advisor: Jian Liu"},
     {"period": "Sep 2016 — Jun 2020", "institution": "Zhejiang University", "detail": "B.Sc. in Information and Computing Science"}
   ],
